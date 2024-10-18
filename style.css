@@ -1,0 +1,196 @@
+*{
+  margin: 0;
+  padding: 0;
+}
+
+:root{
+  --peach: #fa5a97
+}
+
+/* Ensure the container takes full screen width */
+.container {
+  width: 100%;               /* Full width of the page */
+  overflow: hidden;           /* Hide overflow to prevent content from breaking out */
+  background-color: white ;    /* Optional: background color */
+  /* margin: 0;                  Remove any default margin */
+  /* padding: 0;                Remove any default padding */
+  /* margin-right: 0;
+  margin-left: 0; */
+}
+
+.scroll {
+  display: flex;              /* Arrange text blocks horizontally */
+  white-space: nowrap;        /* Prevent wrapping of text */
+}
+
+.text {
+  display: inline-block;      /* Ensure the text stays inline */
+  font-size: 28.5px;             /* Adjust the font size */
+  color: black;               /* White text */
+  /* font-weight: ;          Bold text */
+  line-height: 1.3em;;             /*Tighten line spacing */
+  margin: 0;                  /* Remove margin */
+  padding: 0;                 /* Remove padding */
+  /* Animation that scrolls the text */
+  animation: scroll 10s linear infinite;  /* Adjust the speed with "10s" */
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);          /* Start at the initial position */
+  }
+  100% {
+    transform: translateX(-100%);      /* Move the text block to the left completely */
+  }
+}
+
+.three-D{
+    height: 77.5vh;
+    width: 100%;
+    border: 1px solid black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.glass-background {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border-radius: 10px;
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+  height: vw; /* Ensure square shape */
+  width: vw;  /* Covers 40% of screen width */
+  max-width: 60%; /* Ensures modal won't grow larger than 40% */
+  max-height: 50%; /* Square shape with 40% max height */
+}
+
+.heading-container {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.heading {
+  font-size: 2.5em;
+  color: #333;
+  position: relative;
+  display: inline-block;
+}
+
+.heading::after {
+  content: '';
+  display: block;
+  width: 100px;
+  height: 3px;
+  background-color: #333;
+  margin: 10px auto 0;
+}
+
+.new-new {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  padding: 20px;
+}
+
+.card {
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  width: 350px;
+  padding: 20px;
+  margin: 20px;
+  text-align: center;
+  transition: transform 0.3s;
+  perspective: 1000px;
+}
+
+.card:hover {
+  transform: rotateY(10deg) scale(1.05);
+}
+
+.card h3 {
+  margin: 15px 0;
+  color: #333;
+}
+
+.card p {
+  margin-bottom: 15px;
+  color: #666;
+}
+
+.card-img {
+  width: 310px;
+  height: 400px;
+  border-radius: 10px;
+}
+
+.price {
+  margin-top: 10px;
+}
+
+.original-price {
+  text-decoration: line-through;
+  color: #888;
+  margin-right: 10px;
+}
+
+.discounted-price {
+  color: #e74c3c;
+  font-weight: bold;
+}
+
+/* Footer Section */
+.footer {
+  background-color: #333;
+  color: white;
+  padding: 40px 0;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.footer-column {
+  width: 30%;
+  margin-bottom: 20px;
+}
+
+.footer-column h4 {
+  margin-bottom: 10px;
+  color: #e74c3c;
+  font-size: 1.2em;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column ul li {
+  margin-bottom: 8px;
+}
+
+.footer-column ul li a {
+  color: white;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-column ul li a:hover {
+  color: #e74c3c;
+}
+
+.footer p {
+  color: white;
+}
+
+.footer-copyright {
+  text-align: center;
+  margin-top: 20px;
+  border-top: 1px solid #555;
+  padding-top: 20px;
+}
