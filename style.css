@@ -1,69 +1,138 @@
-*{
+* {
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 
-:root{
-  --peach: #fa5a97
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: var(--main-font);
 }
 
-/* Ensure the container takes full screen width */
+:root {
+  --peach: #fa5a97;
+  --main-font: 'Raleway', sans-serif;
+}
+
+/* Container for Free Shipping Banner */
 .container {
-  width: 100%;               /* Full width of the page */
-  overflow: hidden;           /* Hide overflow to prevent content from breaking out */
-  background-color: white ;    /* Optional: background color */
-  /* margin: 0;                  Remove any default margin */
-  /* padding: 0;                Remove any default padding */
-  /* margin-right: 0;
-  margin-left: 0; */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 0;
+  padding: 10px 0; /* Added padding for mobile */
+  background-color: #fdd7de;
+  text-align: center; /* Center text */
 }
 
-.scroll {
-  display: flex;              /* Arrange text blocks horizontally */
-  white-space: nowrap;        /* Prevent wrapping of text */
+/* Navbar container */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #fff;
+  padding: 10px 20px;
+  border-bottom: 1px solid #ddd;
+  flex-wrap: wrap;
+}
+.menu{
+  display: none;
+}
+.menu i{
+  color: #333;
 }
 
-.text {
-  display: inline-block;      /* Ensure the text stays inline */
-  font-size: 28.5px;             /* Adjust the font size */
-  color: black;               /* White text */
-  /* font-weight: ;          Bold text */
-  line-height: 1.3em;;             /*Tighten line spacing */
-  margin: 0;                  /* Remove margin */
-  padding: 0;                 /* Remove padding */
-  /* Animation that scrolls the text */
-  animation: scroll 10s linear infinite;  /* Adjust the speed with "10s" */
+/* Logo as a link */
+.navbar .brand-logo {
+  font-size: 30px;
+  font-weight: bold;
+  color: #333;
 }
 
-@keyframes scroll {
-  0% {
-    transform: translateX(0);          /* Start at the initial position */
+.navbar .brand-logo img {
+  height: 40px;
+  width: auto;
+}
+
+/* Search bar */
+.navbar .search-bar {
+  width: 25%;
+  margin-left: 40px;
+  margin-right: 20px;
+  position: relative;
+}
+
+.navbar input[type="text"] {
+  width: 100%;
+  padding: 8px 15px;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+}
+
+/* Sub-brands and links */
+.navbar .sub-brands {
+  display: flex;
+  align-items: center;
+}
+
+.navbar .sub-brands a {
+  margin: 0 15px;
+  text-decoration: none;
+  color: #333;
+  position: relative;
+}
+
+/* Divider between Brand1 and Brand2 */
+.navbar .sub-brands .divider {
+  width: 1px;
+  height: 20px;
+  background-color: rgba(0, 0, 0, 0.6); /* 60% opacity */
+  margin: 0 10px;
+}
+
+/* Icons for Profile and Cart */
+.navbar .right-icons {
+  display: flex;
+  align-items: center;
+}
+
+.navbar .right-icons a {
+  text-decoration: none;
+  color: #333;
+  margin-left: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.navbar .right-icons a .icon-cart::before {
+  content: "\1F6D2"; /* Unicode for cart icon */
+  font-size: 20px;
+}
+
+.navbar .right-icons a .icon-profile::before {
+  content: "\1F464"; /* Unicode for profile icon */
+  font-size: 20px;
+}
+
+/* Responsive Three-D box */
+.three-D {
+  height: 77.5vh;
+  width: 100%;
+  border: 1px solid black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .three-D {
+    height: 60vh;
   }
-  100% {
-    transform: translateX(-100%);      /* Move the text block to the left completely */
-  }
 }
 
-.three-D{
-    height: 77.5vh;
-    width: 100%;
-    border: 1px solid black;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.glass-background {
-  background: rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(10px);
-  border-radius: 10px;
-  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
-  height: vw; /* Ensure square shape */
-  width: vw;  /* Covers 40% of screen width */
-  max-width: 60%; /* Ensures modal won't grow larger than 40% */
-  max-height: 50%; /* Square shape with 40% max height */
-}
-
+/* Centered Heading */
 .heading-container {
   text-align: center;
   margin: 20px 0;
@@ -85,6 +154,13 @@
   margin: 10px auto 0;
 }
 
+@media (max-width: 480px) {
+  .heading {
+    font-size: 2em;
+  }
+}
+
+/* New Arrivals Section */
 .new-new {
   display: flex;
   justify-content: space-around;
@@ -139,6 +215,37 @@
   font-weight: bold;
 }
 
+/* Responsive Cards */
+
+@media (max-width: 768px) {
+  .right-icons{
+    display: none;
+    color: red;
+  }
+}
+
+@media (max-width: 768px) {
+  .sub-brands{
+    display: none;
+    color: red;
+  }
+}
+
+@media (max-width: 768px) {
+  .card {
+    width: 100%;
+    margin: 10px 0;
+  }
+  .card-img {
+    width: 100%;
+    height: auto;
+  }
+  .menu{
+    display: block;
+  }
+  
+}
+
 /* Footer Section */
 .footer {
   background-color: #333;
@@ -182,6 +289,14 @@
 
 .footer-column ul li a:hover {
   color: #e74c3c;
+}
+
+/* Footer for smaller screens */
+@media (max-width: 768px) {
+  .footer-column {
+    width: 100%;
+    text-align: center;
+  }
 }
 
 .footer p {

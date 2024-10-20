@@ -1,19 +1,3 @@
-function toggleForms() {
-    const signInForm = document.getElementById('signInForm');
-    const signUpForm = document.getElementById('signUpForm');
-    const toggleText = document.getElementById('toggleForm');
-
-    if (signInForm.classList.contains('d-none')) {
-      signInForm.classList.remove('d-none');
-      signUpForm.classList.add('d-none');
-      toggleText.innerHTML = 'Don\'t have an account? <a href="#" onclick="toggleForms()">Sign Up</a>';
-    } else {
-      signInForm.classList.add('d-none');
-      signUpForm.classList.remove('d-none');
-      toggleText.innerHTML = 'Already have an account? <a href="#" onclick="toggleForms()">Sign In</a>';
-    }
-  }
-
   // Function to generate random prices
 function generateRandomPrice(min, max) {
     return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -33,3 +17,7 @@ for (let i = 1; i <= 4; i++) {
     document.getElementById(`discountedPrice${i}`).textContent = `₹${discountedPrice.toFixed(2)}`;
 }
 
+function toggleMenu() {
+  const mobileMenu = document.querySelector('.mobile-menu');
+  mobileMenu.style.display = mobileMenu.style.display === 'block' ? 'none' : 'block';
+}
