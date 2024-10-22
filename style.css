@@ -12,7 +12,7 @@ html, body {
 
 :root {
   --peach: #fa5a97;
-  --main-font: 'Raleway', sans-serif;
+  --main-font: 'Alegreya Sans', sans-serif;
 }
 
 /* Container for Free Shipping Banner */
@@ -36,10 +36,15 @@ html, body {
   padding: 10px 20px;
   border-bottom: 1px solid #ddd;
   flex-wrap: wrap;
+  position: fixed;
+  width: 100%;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Optional: adds a shadow for a neat effect */
+  z-index: 1000;     /* Keeps it on top of other elements */
 }
 .menu{
   display: none;
 }
+
 .menu i{
   color: #333;
 }
@@ -84,6 +89,10 @@ html, body {
   position: relative;
 }
 
+.navbar .sub-brands a:hover{
+  color:var(--peach)
+}
+
 /* Divider between Brand1 and Brand2 */
 .navbar .sub-brands .divider {
   width: 1px;
@@ -118,7 +127,7 @@ html, body {
 
 /* Responsive Three-D box */
 .three-D {
-  height: 77.5vh;
+  height: 100vh;
   width: 100%;
   border: 1px solid black;
   display: flex;
@@ -128,9 +137,10 @@ html, body {
 
 @media (max-width: 768px) {
   .three-D {
-    height: 60vh;
+   height: 60vh;
   }
 }
+
 
 /* Centered Heading */
 .heading-container {
@@ -172,7 +182,7 @@ html, body {
   background-color: white;
   border-radius: 10px;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-  width: 350px;
+  width: 300px;
   padding: 20px;
   margin: 20px;
   text-align: center;
@@ -195,9 +205,9 @@ html, body {
 }
 
 .card-img {
-  width: 310px;
-  height: 400px;
-  border-radius: 10px;
+  width: 250px;
+  height: 250px;
+  border-radius: 20px;
 }
 
 .price {
