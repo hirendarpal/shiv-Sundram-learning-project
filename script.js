@@ -21,3 +21,25 @@ function toggleMenu() {
   const mobileMenu = document.querySelector('.mobile-menu');
   mobileMenu.style.display = mobileMenu.style.display === 'block' ? 'none' : 'block';
 }
+
+const overlay = document.querySelector(".over-lay");
+const closebtn = document.querySelector(".close-btn");
+const profile = document.querySelector(".profile");
+const body = document.querySelector("body");
+const nothide = document.querySelector('#not-hide')
+
+
+profile.addEventListener("click",() => {
+    overlay.classList.add("top")
+    body.style.overflowY = 'hidden';
+});
+closebtn.addEventListener("click",() => {
+    overlay.classList.remove("top")
+    body.style.overflowY = 'auto';
+});
+overlay.addEventListener("click",(e) => {
+    if(e.target === overlay){
+    overlay.classList.remove("top")
+    body.style.overflowY = 'auto';
+    }
+})
