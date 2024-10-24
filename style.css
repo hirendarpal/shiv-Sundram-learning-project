@@ -30,7 +30,7 @@ html, body {
   /* Added padding for mobile */
   background-color: var(--peach);
   text-align: center; /* Center text */
-  z-index: 1000;
+
   flex-wrap: wrap;
 }
 
@@ -40,13 +40,13 @@ html, body {
   justify-content: space-between;
   align-items: center;
   background-color: #fff;
-  padding: 0;
+  z-index: 9;
   border-bottom: 1px solid #ddd;
   flex-wrap: wrap;
   position: fixed;
   width: 100%;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Optional: adds a shadow for a neat effect */
-  z-index: 1000; /* Keeps it on top of other elements */
+
 }
 
 /* Logo as a link */
@@ -80,6 +80,99 @@ html, body {
 .navbar .sub-brands a:hover{
   color:var(--peach)
 }
+.menu{
+  display: none;
+}
+.menu i{
+  display: none;
+  padding-right: 15px;
+  cursor: pointer;
+}
+
+.profile{
+  cursor: pointer;
+}
+
+.over-lay{
+  height: 100vh;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: -100%;
+  z-index: 9;
+}
+.top{
+  top: 0%;
+  transition: all 0.5s ease ;
+}
+
+.login-form{
+  padding: 2rem;
+  background-color: #fff;
+  border-radius: 15px;
+  box-shadow: 0px 0px 15px gray;
+  position: relative;
+}
+.close-btn{
+  position: absolute;
+  right: 20px;
+  top: 10px;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+.input-box span{
+  font-size: 1.5rem;
+}
+.input-box i{
+  position: absolute;
+  top: 42px;
+  right: 20px;
+  color: #888;
+  cursor: pointer;
+}
+.sign-in{
+  position: absolute;
+  font-size: 1.3rem;
+  font-weight: 600;
+  bottom: 20px;
+  right: 20px;
+  color: royalblue;
+  cursor: pointer;
+}
+.input-box .hide{
+  display: none;
+}
+
+.input-box{
+  position: relative;
+  margin: 15px;
+}
+.input-box input{
+  width: 400px;
+  font-size: 1rem;
+  padding: 10px;
+  outline: none;
+  border: 1px solid gray;
+  border-radius: 10px;
+}
+#login-btn{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#login-btn button{
+  padding: 10px 15px;
+  font-size: 1rem;
+  border-radius: 5px;
+}
+
+.login-form h2{
+  text-align: center;
+}
 
 /* Divider between Brand1 and Brand2 */
 .navbar .sub-brands .divider {
@@ -92,12 +185,6 @@ html, body {
 }
 
 /* Search bar */
-.navbar .search-bar {
-  width: 30%;
-  margin-left: 0px;
-  padding-left: 200px;
-  
-}
 
 .navbar input[type="text"] {
   width: 60%;
@@ -129,21 +216,20 @@ html, body {
   font-size: 20px;
 }
 
-/* Media Query for Responsiveness */
-@media (max-width: 768px){
-  .sub-brands,
-  .search-bar,
-  .custom-icon{
-    display: none; 
-  }}
+/* Responsiveness start*/
 
-/* Media Query for Responsiveness */
-@media (max-width: 320px){
-  .sub-brands,
-  .search-bar,
-  .custom-icon{
-    display: none; 
-  }}  
+@media  (max-width: 800px) {
+  .navbar .sub-brands,
+  .navbar .profile-img{
+    display: none;
+  }
+  .navbar .menu i{
+    display: block;
+  }
+}
+
+/* Responsiveness end */
+
 
 /* Centered Heading */
 .tag-container {
@@ -227,22 +313,6 @@ html, body {
 .discounted-price {
   color: #e74c3c;
   font-weight: bold;
-}
-
-/* Responsive Cards */
-
-@media (max-width: 768px) {
-  .right-icons{
-    display: none;
-    color: red;
-  }
-}
-
-@media (max-width: 768px) {
-  .sub-brands{
-    display: none;
-    color: red;
-  }
 }
 
 @media (max-width: 768px) {
