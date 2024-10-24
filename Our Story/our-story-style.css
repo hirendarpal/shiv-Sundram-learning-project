@@ -1,0 +1,115 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+  
+html, body {
+    width: 100%;
+    height: 100%;
+    font-family: var(--main-font);
+}
+  
+:root {
+    --peach: #d4af37; 
+    --main-font: myFont1;
+}
+  
+@font-face{
+    font-family: myFont1;
+    src: url("/Fonts/FuturaPTBook.otf"); 
+}
+
+.our-story-page {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+.our-story-page h1 {
+    font-size: 32px;
+    color: #333;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.our-story-page h2 {
+    font-size: 24px;
+    color: #555;
+    margin-top: 20px;
+}
+
+.our-story-page p {
+    font-size: 16px;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* Footer Section */
+.footer {
+    background-color: #f7f7f5;
+    color: white;
+    padding: 40px 0;
+  }
+  
+  .footer-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  
+  .footer-column {
+    width: 30%;
+    margin-bottom: 20px;
+  }
+  
+  .footer-column h4 {
+    margin-bottom: 10px;
+    color: black;
+    font-size: 1.2em;
+  }
+  
+  .footer-column ul {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .footer-column ul li {
+    margin-bottom: 8px;
+  }
+  
+  .footer-column ul li a {
+    color: black;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  
+  .footer-column ul li a:hover {
+    color: var(--peach);
+  }
+  
+  /* Footer for smaller screens */
+  @media (max-width: 768px) {
+    .footer-column {
+      width: 100%;
+      text-align: center;
+    }
+  }
+  
+  .footer p {
+    color: black;
+  }
+  
+  .footer-copyright {
+    text-align: center;
+    margin-top: 20px;
+    border-top: 1px solid #555;
+    padding-top: 20px;
+  }
+  
