@@ -1,0 +1,326 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: var(--main-font);
+}
+
+:root {
+  --peach: #d4af37; 
+  --main-font: myFont1;
+}
+
+@font-face{
+  font-family: myFont1;
+  src: url("/Fonts/FuturaPTBook.otf"); 
+}
+
+/* Container for Free Shipping Banner */
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 0;
+  /* Added padding for mobile */
+  background-color: var(--peach);
+  text-align: center; /* Center text */
+  z-index: 1000;
+  flex-wrap: wrap;
+}
+
+/* Navbar container */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #fff;
+  padding: 0;
+  border-bottom: 1px solid #ddd;
+  flex-wrap: wrap;
+  position: fixed;
+  width: 100%;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Optional: adds a shadow for a neat effect */
+  z-index: 1000; /* Keeps it on top of other elements */
+}
+
+/* Logo as a link */
+.navbar .brand-logo {
+  font-size: 30px;
+  font-weight: bold;
+  color: #333;
+}
+
+.navbar .brand-logo img {
+  height: 40px;
+  width: auto;
+  margin: 10px;
+  padding: 0;
+}
+
+/* Sub-brands and links */
+.navbar .sub-brands {
+  display: flex;
+  align-items: center;
+}
+
+.navbar .sub-brands a {
+  margin: 0 15px;
+  text-decoration: none;
+  color: black;
+  position: relative;
+  left: 340px;
+}
+
+.navbar .sub-brands a:hover{
+  color:var(--peach)
+}
+
+/* Divider between Brand1 and Brand2 */
+.navbar .sub-brands .divider {
+  width: 1px;
+  height: 20px;
+  background-color: rgba(0, 0, 0, 0.6); /* 60% opacity */
+  margin: 0 10px;
+  position: relative;
+  left: 340px;
+}
+
+/* Search bar */
+.navbar .search-bar {
+  width: 30%;
+  margin-left: 0px;
+  padding-left: 200px;
+  
+}
+
+.navbar input[type="text"] {
+  width: 60%;
+  padding: 8px 15px;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  font-family: myFont1;
+  left: 300px;
+  position: relative;
+}
+
+.custom-icon {
+  width: 30px;
+  height: 30px;
+  transition: transform 0.2s;
+  margin-right: 1rem;
+
+}
+.custom-icon:hover {
+  transform: scale(1.1);
+}
+
+.navbar .custom-icon a .icon-cart::before {
+  content: "\1F6D2"; /* Unicode for cart icon */
+  font-size: 20px;
+}
+
+.navbar .custom-icon a .icon-profile::before {
+  content: "\1F464"; /* Unicode for profile icon */
+  font-size: 20px;
+}
+
+/* Media Query for Responsiveness */
+@media (max-width: 768px){
+  .sub-brands,
+  .search-bar,
+  .custom-icon{
+    display: none; 
+  }}
+
+/* Media Query for Responsiveness */
+@media (max-width: 320px){
+  .sub-brands,
+  .search-bar,
+  .custom-icon{
+    display: none; 
+  }}  
+
+/* Centered Heading */
+.tag-container {
+  text-align: center;
+  margin: 0;
+  padding: 110px;
+}
+
+.tag {
+  font-size: 2.5em;
+  color: #333;
+  position: relative;
+  display: inline-block;
+}
+
+.tag::after {
+  content: '';
+  display: block;
+  width: 100px;
+  height: 3px;
+  background-color: #333;
+  margin: 10px auto 0;
+}
+
+@media (max-width: 480px) {
+  .tag {
+    font-size: 2em;
+  }
+}
+
+/* New Arrivals Section */
+.new-new {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  padding: 20px;
+}
+
+.card {
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  width: 300px;
+  padding: 20px;
+  margin: 20px;
+  text-align: center;
+  transition: transform 0.3s;
+  perspective: 1000px;
+}
+
+.card:hover {
+  transform: rotateY(10deg) scale(1.05);
+}
+
+.card h3 {
+  margin: 15px 0;
+  color: #333;
+}
+
+.card p {
+  margin-bottom: 15px;
+  color: #666;
+}
+
+.card-img {
+  width: 250px;
+  height: 250px;
+  border-radius: 20px;
+}
+
+.price {
+  margin-top: 10px;
+}
+
+.original-price {
+  text-decoration: line-through;
+  color: #888;
+  margin-right: 10px;
+}
+
+.discounted-price {
+  color: #e74c3c;
+  font-weight: bold;
+}
+
+/* Responsive Cards */
+
+@media (max-width: 768px) {
+  .right-icons{
+    display: none;
+    color: red;
+  }
+}
+
+@media (max-width: 768px) {
+  .sub-brands{
+    display: none;
+    color: red;
+  }
+}
+
+@media (max-width: 768px) {
+  .card {
+    width: 100%;
+    margin: 10px 0;
+  }
+  .card-img {
+    width: 100%;
+    height: auto;
+  }
+  .menu{
+    display: block;
+  }
+  
+}
+
+/* Footer Section */
+.footer {
+  background-color: #f7f7f5;
+  color: white;
+  padding: 40px 0;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.footer-column {
+  width: 30%;
+  margin-bottom: 20px;
+}
+
+.footer-column h4 {
+  margin-bottom: 10px;
+  color: black;
+  font-size: 1.2em;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column ul li {
+  margin-bottom: 8px;
+}
+
+.footer-column ul li a {
+  color: black;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-column ul li a:hover {
+  color: var(--peach);
+}
+
+/* Footer for smaller screens */
+@media (max-width: 768px) {
+  .footer-column {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+.footer p {
+  color: black;
+}
+
+.footer-copyright {
+  text-align: center;
+  margin-top: 20px;
+  border-top: 1px solid #555;
+  padding-top: 20px;
+}
