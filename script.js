@@ -26,7 +26,14 @@ const overlay = document.querySelector(".over-lay");
 const closebtn = document.querySelector(".close-btn");
 const profile = document.querySelector(".profile");
 const body = document.querySelector("body");
-const nothide = document.querySelector('#not-hide')
+const password = document.querySelector("#password");
+const EyeIcon = document.querySelector("#eye-icon");
+const Bar = document.querySelector(".menu");
+const IconBox = document.querySelector(".icon-box");
+const SubBrand = document.querySelector(".sub-brands")
+const sidebar = document.querySelector(".sidebar");
+const closeSidebar = document.querySelector(".close-sidebar i");
+const profileInner = document.querySelector(".profile-inner")
 
 
 profile.addEventListener("click",() => {
@@ -42,4 +49,36 @@ overlay.addEventListener("click",(e) => {
     overlay.classList.remove("top")
     body.style.overflowY = 'auto';
     }
+})
+
+EyeIcon.addEventListener("click",() => {
+    if(password.type === "password"){
+        password.type = "text";
+        EyeIcon.src = "Images/view.png";
+    }else{
+        password.type = "password";
+        EyeIcon.src = "Images/hide.png"
+    }
+});
+Bar.addEventListener("click",() => {
+    sidebar.classList.add("left");
+    body.style.overflowX = 'hidden';
+    body.style.overflowY = 'hidden';
+})
+sidebar.addEventListener("click",(e) => {
+    if(e.target === sidebar){
+    sidebar.classList.remove("left")
+    body.style.overflowX = 'auto';
+    body.style.overflowY = 'auto';
+    }
+})
+closeSidebar.addEventListener("click",() => {
+    sidebar.classList.remove("left")
+    body.style.overflowX = 'auto';
+    body.style.overflowY = 'auto';
+})
+
+profileInner.addEventListener("click", () => {
+    overlay.classList.add("top")
+    body.style.overflowY = 'hidden';
 })

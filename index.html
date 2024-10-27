@@ -14,52 +14,62 @@
 <body>
     
 <!-- Navigation Bar -->
-<div class="navbar">
-  <!-- Logo as a link -->
+<div class="navbar-container">
   <div class="container">
     <div class="headline">Free shipping on orders above Rs. 500</div>
   </div>
-  <div class="brand-logo">
-      <a href="/index.html"><img src="Images/LOGOS.png" alt="Logo"></a>
-  </div>
+    <div class="navbar">
+      <div class="logo">
+           <img src="Krishadha/Images/LOGOS.png" alt="Logo">
+      </div>
 
-  <!-- Sub-brands -->
-  <div class="sub-brands">
-      <a href="Krishadha/index.html">Krishadha</a>
-      <div class="divider"></div> <!-- Divider between Brand1 and Brand2 -->
-      <a href="Naseefa/index.html">Naseefa</a>
-  </div>
+      <div class="sub-brands">
+        <div>
+            <a href="">Krishada</a>
+        </div>
+        <div class="divied"></div>
+        <div>
+            <a href="">Naseefa</a>
+        </div>
+      </div>
 
-    <!-- Search bar -->
-    <div class="search-bar">
-        <input type="text" placeholder="Try Lehanga, Kurti or Search by Product Code">
+      <div class="search-icon">
+           <input type="text" placeholder="Try Searching Lehanga & Suits.. ">
+           <img src="Images/Prf.png" alt="profile" class="custom-icon profile">
+           <img src="Images/bg.png" alt="card" class="custom-icon">
+      </div>
+
+      <div class="menu">
+        <i class="fa-solid fa-bars"></i>
+      </div>
     </div>
-
-  <!-- Right side icons -->
-<<<<<<< HEAD
-  <span> 
-    
-    <img src="/Images/Prf.png" alt="Profile" class="custom-icon">
-    
-    <a href="Checkout Page/cart-index.html"> 
-    <img src="/Images/bg.png" alt="Cart" class="custom-icon">
-    </a>
-  </span> 
-
-=======
-  <div class="profile-img"> 
-    <img src="/Images/Prf.png" alt="Profile" class="custom-icon profile">
-   <img src="/Images/bg.png" alt="Cart" class="custom-icon"> 
-  </div> 
-  
-  <div class="menu">
-    <i class="fa-solid fa-bars"></i>
-  </div>
->>>>>>> 6a2c1e6a7ee1238fc551ba0f9c9591aac98d3264
 </div>
 
+<div class="sidebar">
+    <div class="sidebar-properties">
+      <ul>
+        <h2>Menu </h2>
+        <span class="close-sidebar"><i class="fa-solid fa-xmark"></i></span>
+        <hr size="2">
+        <li>Krishada</li>
+        <li>Naseefa</li>
+        <li class="profile-inner">Profile</li>
+        <li>Cart</li>
+      </ul>
+      <div class="icon-container">
+            <i class="fa-brands fa-facebook"></i>
+            <i class="fa-brands fa-twitter"></i>
+            <i class="fa-brands fa-linkedin"></i>
+            <i class="fa-brands fa-youtube"></i>
+            <i class="fa-brands fa-square-instagram"></i>
+      </div>
+      <p>© 2024 Shiv Sundram. All Rights Reserved.</p>
+    </div>
+</div>
+
+
    <div class="over-lay">
-    <div class="login-form" id="not-hide">
+    <div class="login-form">
         <form action="#">
             <h2>Login</h2>
             <span class="close-btn">
@@ -71,14 +81,13 @@
             </div>
             <div class="input-box">
                 <span>Password</span><br>
-                <input type="password" placeholder="Password">
-                <i class="fa-solid fa-eye not-hide"></i>
-                <i class="fa-solid fa-eye-slash hide"></i>
+                <input type="password" placeholder="Password" id="password">
+                <img src="Images/hide.png" alt="" id="eye-icon">
             </div>
             <div class="input-box" id="login-btn">
                 <button>Login</button>
             </div>
-            <span class="sign-in">Sign in</span>
+            <span class="sign-up">Get started with a quick <span class="sign-color">sign-up</span> </span>
         </form>
     </div>
    </div>

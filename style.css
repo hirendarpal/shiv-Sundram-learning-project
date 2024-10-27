@@ -8,7 +8,9 @@ html, body {
   width: 100%;
   height: 100%;
   font-family: var(--main-font);
+  overflow-x: hidden;
 }
+
 
 :root {
   --peach: #d4af37; 
@@ -21,76 +23,166 @@ html, body {
 }
 
 /* Container for Free Shipping Banner */
+
 .container {
   display: flex;
   align-items: center;
   justify-content: center;
+  height: 30%;
   width: 100%;
-  margin: 0;
-  /* Added padding for mobile */
   background-color: var(--peach);
-  text-align: center; /* Center text */
-
-  flex-wrap: wrap;
+  text-align: center; 
 }
 
-/* Navbar container */
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background-color: #fff;
-  z-index: 9;
-  border-bottom: 1px solid #ddd;
-  flex-wrap: wrap;
-  position: fixed;
+.navbar-container{
+  height: 12vh;
   width: 100%;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Optional: adds a shadow for a neat effect */
+}
+.navbar{
+  height: 70%;
+  width: 100%;
+  border-bottom: 1px solid grey;
+  display: grid;
+  grid-template-columns: 1fr 0.77fr 0fr;
 
 }
-
-/* Logo as a link */
-.navbar .brand-logo {
-  font-size: 30px;
-  font-weight: bold;
-  color: #333;
+.logo{
+  height: 8vh;
+  width: 7vw;
+  object-fit: cover;
+  object-position: center;
 }
+<<<<<<< HEAD
   
 .navbar .brand-logo img {
   height: 40px;
   width: auto;
   margin: 10px;
   padding: 0;
+=======
+.logo img{
+  height: 100%;
+  width: 100%;
+>>>>>>> b6d8b5572326f5bec7bb0f26f369f63548cf0af2
 }
-
-/* Sub-brands and links */
-.navbar .sub-brands {
+.sub-brands{
+  width: 10vw;
   display: flex;
   align-items: center;
+  justify-content: space-around;
+  margin-left: px;
 }
-
-.navbar .sub-brands a {
-  margin: 0 15px;
+.sub-brands a{
+  margin: 10px;
   text-decoration: none;
   color: black;
-  position: relative;
-  left: 340px;
 }
-
-.navbar .sub-brands a:hover{
-  color:var(--peach)
+.sub-brands a:hover{
+  color: var(--peach);
+}
+.divied{
+  height: 20px;
+  width: 1px;
+  border: 1px solid black;
+}
+.search-icon{
+  width: 20vw;
+ display: flex;
+ align-items: center;
+ justify-content: space-around;
+}
+.search-icon input{
+  padding: 10px;
+  border: 1px solid rgb(188, 188, 188) ;
+  outline: none;
+  border-radius: 25px;
+  font-family: var(--main-font);
+}
+.icon-box{
+  height: 100%;
+  width: 5vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  object-fit: cover;
+  object-position: center;
+}
+.search-icon img{
+  height: 4.2vh;
+  width: 3.vw;
+  cursor: pointer;
+  opacity: 70%;
+  transition: all 0.3s ease;
+}
+.search-icon img:hover{
+  transform: scale(1.1);
 }
 .menu{
+  display: flex;
+  align-items: center;
+  justify-content: center;
   display: none;
 }
 .menu i{
-  display: none;
-  padding-right: 15px;
   cursor: pointer;
 }
 
-.profile{
+/* Sidebar Styling */
+.sidebar{
+  height: 100vh;
+  width: 100%;
+  background-color: rgba(0, 0, 0,0.5);
+  position: absolute;
+  top: 0;
+  right: -100%;
+  z-index: 7;
+}
+.left{
+  right: 0;
+  transition: all 0.5s ease;
+}
+.sidebar-properties{
+  height: 100vh;
+  width: 80%;
+  background-color: #fff;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  float: right;
+}
+.sidebar-properties h2{
+  padding: 10px;
+}
+.close-sidebar{
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  font-size: 1.5rem;
   cursor: pointer;
+}
+.sidebar ul li{
+  margin: 10px;
+  padding: 5px;
+  list-style: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 1.5rem;
+}
+.sidebar-properties ul li:hover{
+  background-color: var(--peach);
+}
+.icon-container{
+  width: 100%;
+  height: 5vh;
+  margin-top: 45vh;
+  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.sidebar-properties p{
+  padding-top: 5vh;
+  text-align: center;
 }
 
 .over-lay{
@@ -101,7 +193,7 @@ html, body {
   align-items: center;
   justify-content: center;
   position: absolute;
-  top: -100%;
+  top: -110%;
   z-index: 9;
 }
 .top{
@@ -110,7 +202,9 @@ html, body {
 }
 
 .login-form{
-  padding: 2rem;
+  width: 28vw;
+  height: 57vh;
+  padding: 20px;
   background-color: #fff;
   border-radius: 15px;
   box-shadow: 0px 0px 15px gray;
@@ -125,35 +219,40 @@ html, body {
 }
 
 .input-box span{
-  font-size: 1.5rem;
-}
-.input-box i{
-  position: absolute;
-  top: 42px;
-  right: 20px;
-  color: #888;
-  cursor: pointer;
-}
-.sign-in{
-  position: absolute;
   font-size: 1.3rem;
-  font-weight: 600;
-  bottom: 20px;
-  right: 20px;
-  color: royalblue;
+  font-family: var(--main-font);
+}
+.input-box img{
+  position: absolute;
+  top: 56%;
+  right: -4%;
+  opacity: 0.6;
   cursor: pointer;
 }
-.input-box .hide{
-  display: none;
+.sign-up{
+  position: absolute;
+  font-size: 1rem;
+  font-family: var(--main-font);
+  bottom: 10px;
+  left: 20px;
+}
+.sign-color{
+  color: rgb(43, 145, 229);
+  font-family: var(--main-font);
 }
 
 .input-box{
+  width: 90%;
   position: relative;
-  margin: 15px;
+  margin: 1.5rem 0px;
+}
+.input-box img{
+  height: 20px;
 }
 .input-box input{
-  width: 400px;
-  font-size: 1rem;
+  width: 111%;
+  font-size: 1.5rem;
+  font-family: var(--main-font);
   padding: 10px;
   outline: none;
   border: 1px solid gray;
@@ -163,79 +262,92 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
+  margin-left: 1.1vw;
 }
 #login-btn button{
   padding: 10px 15px;
   font-size: 1rem;
   border-radius: 5px;
+  cursor: pointer;
 }
 
 .login-form h2{
   text-align: center;
 }
 
-/* Divider between Brand1 and Brand2 */
-.navbar .sub-brands .divider {
-  width: 1px;
-  height: 20px;
-  background-color: rgba(0, 0, 0, 0.6); /* 60% opacity */
-  margin: 0 10px;
-  position: relative;
-  left: 340px;
+@media (max-width: 400px) {
+  .login-form{
+    width: 80vw;
+  }
+  .input-box input{
+    width: 100%;
+  }
+  .input-box img{
+    top: 50%;
+    right: 5%;
+  }
+  .input-box span{
+    font-size: 1rem;
+  }
 }
 
-/* Search bar */
 
-.navbar input[type="text"] {
-  width: 60%;
-  padding: 8px 15px;
-  border: 1px solid #ddd;
-  border-radius: 20px;
-  font-family: myFont1;
-  left: 300px;
-  position: relative;
+/* Media Queries for Responsiveness */
+
+/* Small Devices (Tablets, 768px and below) */
+@media (max-width: 1160px) {
+  .navbar{
+    width: 100%;
+  }
+  .container{
+    width: 100%;
+  }
+  .search-icon{
+    margin-right: 80px;
+  }
 }
-
-.custom-icon {
-  width: 30px;
-  height: 30px;
-  transition: transform 0.2s;
-  margin-right: 1rem;
-}
-.custom-icon:hover {
-  transform: scale(1.1);
-}
-
-.navbar .custom-icon a .icon-cart::before {
-  content: "\1F6D2"; /* Unicode for cart icon */
-  font-size: 20px;
-}
-
-.navbar .custom-icon a .icon-profile::before {
-  content: "\1F464"; /* Unicode for profile icon */
-  font-size: 20px;
-}
-
-/* Responsiveness start*/
-
-@media  (max-width: 800px) {
-  .navbar .sub-brands,
-  .navbar .profile-img{
+@media (max-width: 800px) {
+  .navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sub-brands {
     display: none;
   }
-  .navbar .menu i{
+  .custom-icon {
+    display: none;
+  }
+  .menu{
     display: block;
+    margin-right: 10px;
   }
 }
 
-/* Responsiveness end */
+/* Extra Small Devices (Mobile, 480px and below) */
+@media (max-width: 480px) {
+  .logo {
+    height: 6vh;
+    width: 15vw;
+  }
+
+  .login-form {
+    width: 90vw;
+    height: auto;
+    padding: 15px;
+  }
+
+  .input-box span,
+  .input-box input {
+    font-size: 0.9rem;
+  }
+}
 
 
 /* Centered Heading */
 .tag-container {
   text-align: center;
-  margin: 0;
-  padding: 110px;
+  padding: 50px;
 }
 
 .tag {
