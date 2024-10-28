@@ -56,18 +56,9 @@ html, body {
   object-fit: cover;
   object-position: center;
 }
-<<<<<<< HEAD
-  
-.navbar .brand-logo img {
-  height: 40px;
-  width: auto;
-  margin: 10px;
-  padding: 0;
-=======
 .logo img{
   height: 100%;
   width: 100%;
->>>>>>> b6d8b5572326f5bec7bb0f26f369f63548cf0af2
 }
 .sub-brands{
   width: 10vw;
