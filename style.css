@@ -37,10 +37,14 @@ html, body {
 .navbar-container{
   height: 12vh;
   width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 5;
 }
 .navbar{
   height: 70%;
   width: 100%;
+  background-color: #fff;
   border-bottom: 1px solid grey;
   display: grid;
   grid-template-columns: 1fr 0.77fr 0fr;
@@ -170,11 +174,170 @@ html, body {
   align-items: center;
   justify-content: space-around;
 }
-
 .sidebar-properties p{
   padding-top: 5vh;
   text-align: center;
 }
+/* Sidebar styling end */
+
+/* first Image Slider Styling */
+
+.first-slider-container{
+  height: 70vh;
+  width: 70%;
+  margin-left: 15%;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  border-radius: 15px;
+  border: 1px solid black;
+  overflow: hidden;
+}
+.first-right-image-slider{
+  height: 90%;
+  width: 35%;
+}
+.first-slider {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.first-slides {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  object-fit: cover;
+  object-position: center;
+  transition: 0.5s ease-in-out;
+}
+.first-slide {
+  min-height: 100%;
+  min-width: 100%;
+}
+.first-left-contant-store{ 
+  height: 90%;
+  width: 45%;
+}
+.first-left-contant-store h1{
+  text-align: center;
+  font-size: 3rem;
+  font-weight: 600;
+}
+.first-left-contant-store h3{
+  text-align: center;
+  font-size: 1.7rem;
+}
+.first-left-contant-store p{
+  padding-top: 3vh;
+  font-size: 1rem;
+}
+@media (max-width: 600px) {
+  .first-slider-container{
+    height: 80vh;
+    flex-direction: column;
+  }
+  .first-right-image-slider{
+    height: 55%;
+    width: 100%;
+  }
+  .first-left-contant-store{
+    height: 50%;
+    width: 100%;
+    overflow: hidden;
+  }
+  .first-left-contant-store h1{
+    font-size: 1.5rem;
+  }
+  .first-left-contant-store h3{
+    font-size: 1rem;
+  }
+  .first-left-contant-store p{
+    padding: 1vh;
+    font-size: 0.5rem;
+  }
+}
+
+/* first Image Slider Styling End */
+
+/* second Image slider styling */
+
+.second-slider-container{
+  height: 70vh;
+  width: 70%;
+  margin-top: 5vh;
+  margin-left: 15%;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  border-radius: 15px;
+  border: 1px solid black;
+  overflow: hidden;
+}
+.second-right-image-slider{
+  height: 90%;
+  width: 35%;
+}
+.second-slider {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.second-slides {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  object-fit: cover;
+  object-position: center;
+  transition: 0.5s ease-in-out;
+}
+.second-slide {
+  min-height: 100%;
+  min-width: 100%;
+}
+.second-left-contant-store{ 
+  height: 90%;
+  width: 45%;
+}
+.second-left-contant-store h1{
+  text-align: center;
+  font-size: 3rem;
+  font-weight: 600;
+}
+.second-left-contant-store h3{
+  text-align: center;
+  font-size: 1.7rem;
+}
+.second-left-contant-store p{
+  padding-top: 3vh;
+  font-size: 1rem;
+}
+@media (max-width: 600px) {
+  .second-slider-container{
+    height: 80vh;
+    flex-direction: column;
+  }
+  .second-right-image-slider{
+    height: 55%;
+    width: 100%;
+  }
+  .second-left-contant-store{
+    height: 50%;
+    width: 100%;
+    overflow: hidden;
+  }
+  .second-left-contant-store h1{
+    font-size: 1.5rem;
+  }
+  .second-left-contant-store h3{
+    font-size: 1rem;
+  }
+  .second-left-contant-store p{
+    padding: 1vh;
+    font-size: 0.5rem;
+  }
+}
+
+/* second Image slider styling End */
 
 .over-lay{
   height: 100vh;
@@ -242,7 +405,7 @@ html, body {
 }
 .input-box input{
   width: 111%;
-  font-size: 1.5rem;
+  font-size: 1rem;
   font-family: var(--main-font);
   padding: 10px;
   outline: none;
@@ -266,7 +429,7 @@ html, body {
   text-align: center;
 }
 
-@media (max-width: 400px) {
+@media (max-width: 600px) {
   .login-form{
     width: 80vw;
   }

@@ -82,3 +82,41 @@ profileInner.addEventListener("click", () => {
     overlay.classList.add("top")
     body.style.overflowY = 'hidden';
 })
+
+//for first slider
+
+const ImageBox = document.querySelector(".first-slides");
+const moveimage = document.querySelectorAll(".first-slide");
+
+let slidernum = 0;
+
+const totalSlides = moveimage.length;
+
+function showSlide() {
+    const decrement = -slidernum * 100;
+
+    ImageBox.style.transform = `translateX(${decrement}%)`;
+
+    slidernum = (slidernum + 1) % totalSlides;
+}
+
+setInterval(showSlide, 3000);
+
+// for second slider
+
+const ImageBox2 = document.querySelector(".second-slides");
+const moveimage2 = document.querySelectorAll(".second-slide");
+
+let slidernum2 = 0;
+
+const totalSlides2 = moveimage.length;
+
+function showSlide2() {
+    const decrement = -slidernum2 * 100;
+
+    ImageBox2.style.transform = `translateX(${decrement}%)`;
+
+    slidernum2 = (slidernum2 + 1) % totalSlides2;
+}
+
+setInterval(showSlide2, 3000);
