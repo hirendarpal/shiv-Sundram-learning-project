@@ -13,8 +13,8 @@ for (let i = 1; i <= 4; i++) {
     let originalPrice = generateRandomPrice(1000, 5000); // Random price between 1000 and 5000
     let discountedPrice = calculateDiscount(originalPrice, 30); // 30% off
 
-    document.getElementById(`originalPrice${i}`).textContent = `₹${originalPrice}`;
-    document.getElementById(`discountedPrice${i}`).textContent = `₹${discountedPrice.toFixed(2)}`;
+    //document.getElementById(`originalPrice${i}`).textContent = `₹${originalPrice}`;
+    //document.getElementById(`discountedPrice${i}`).textContent = `₹${discountedPrice.toFixed(2)}`;
 }
 
 function toggleMenu() {
@@ -136,6 +136,7 @@ const footerP = document.querySelectorAll(".footer p");
 const footerh4 = document.querySelectorAll(".footer h4");
 const footerA = document.querySelectorAll(".footer a");
 const circle = document.querySelector(".circle");
+const cart = document.querySelector("#cart");
 
 
 let Dark = true;
@@ -143,6 +144,7 @@ let Dark = true;
 DarkLightContainer.addEventListener("click",() => {
     if(Dark === true){
         circle.classList.add("circle-active")
+        cart.style.color = "white";
         DarkLightContainer.style.backgroundColor = "var(--Dark)";
         body.style.backgroundColor = "var(--Dark)";
         navbar.style.backgroundColor = "var(--Dark)";
@@ -169,6 +171,7 @@ DarkLightContainer.addEventListener("click",() => {
     }else{
         Dark = true;
         circle.classList.remove("circle-active");
+        cart.style.color = "black"
         DarkLightContainer.style.backgroundColor = "white";
         body.style.backgroundColor = "white";
         body.style.color = "black";

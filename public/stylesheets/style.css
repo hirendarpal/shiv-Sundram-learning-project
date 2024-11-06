@@ -33,9 +33,7 @@ html, body {
   background-color: var(--peach);
   text-align: center; 
 }
-.headline{
-  margin: 0 120px;
-}
+
 .navbar-container{
   height: 12vh;
   width: 100%;
@@ -49,12 +47,8 @@ html, body {
   background-color: #fff;
   border-bottom: 1px solid grey;
   display: grid;
-<<<<<<< HEAD:style.css
   grid-template-columns: 1fr 0.60fr 0fr;
 
-=======
-  grid-template-columns: 1fr 0.77fr 0fr;
->>>>>>> d8598ad803600c5eb99a23c2383a901641ffc7cc:public/stylesheets/style.css
 }
 .logo{
   height: 8vh;
@@ -79,7 +73,7 @@ html, body {
   color: black;
 }
 .sub-brands a:hover{
-  color: var(--peach);
+  color: var(--peach)
 }
 .divider{
   height: 20px;
@@ -94,10 +88,10 @@ html, body {
 }
 .dark-light{
   height: 27px;
-  width: 4vw;
+  width: 64px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: space-around;
   border-radius: 15px;
   border: 1px solid gray;
   cursor: pointer;
@@ -108,8 +102,8 @@ html, body {
   position: absolute;
   right: 2px;
   top: 2px;
-  height: 22px;
-  width: 22px;
+  height: 21px;
+  width: 21px;
   margin-left: 2px;
   background-color: black;
   border-radius: 50%;
@@ -126,9 +120,7 @@ html, body {
   margin-left: 5px;
   margin-top: 2px;
 }
-/* .sun-moon-image{
-  filter: drop-shadow(0px 0px 4px black);
-} */
+
 .light-dark-btn{
   cursor: pointer;
 }
@@ -159,20 +151,19 @@ html, body {
 .search-icon img{
   height: 3vh;
   width: 3.vw;
-<<<<<<< HEAD:style.css
-  opacity: 70%;
-=======
   cursor: pointer;
   opacity: 85%;
->>>>>>> d8598ad803600c5eb99a23c2383a901641ffc7cc:public/stylesheets/style.css
   transition: all 0.3s ease;
 }
-#profile,#card{
+.search-icon a{
+  color: black;
+}
+#profile,#cart{
   font-size: 1.1rem;
   transition: all 0.3s linear;
   cursor: pointer;
 }
-#profile:hover,#card:hover{
+#profile:hover,#cart:hover{
   transform: scale(1.2);
 }
 
@@ -553,7 +544,7 @@ html, body {
   .sub-brands {
     display: none;
   }
-  #profile,#card{
+  #profile,#cart{
     display: none;
   }
   .dark-light{
