@@ -36,10 +36,10 @@ const closeSidebar = document.querySelector(".close-sidebar i");
 const profileInner = document.querySelector(".profile-inner")
 
 
-profile.addEventListener("click",() => {
-    overlay.classList.add("top")
-    body.style.overflowY = 'hidden';
-});
+//profile.addEventListener("click",() => {
+//    overlay.classList.add("top")
+//    body.style.overflowY = 'hidden';
+//});
 closebtn.addEventListener("click",() => {
     overlay.classList.remove("top")
     body.style.overflowY = 'auto';
