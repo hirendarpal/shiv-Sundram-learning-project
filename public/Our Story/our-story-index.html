@@ -2,37 +2,35 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Krishadha</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=\, initial-scale=1.0">
+    <title>Our Story</title>
+    <link rel="stylesheet" href="our-story-style.css">
 </head>
 <body>
-
-<!-- Navigation Bar -->
+    <!-- Navigation Bar -->
 <div class="navbar-container">
     <div class="container">
       <div class="headline">Free shipping on orders above Rs. 500</div>
     </div>
       <div class="navbar">
         <div class="logo">
-          <a href="/index.html" ><img src="/Images/LOGOS.png" alt="Logo"></a>
+          <a href="/index.ejs" ><img src="/Images/LOGOS.png" alt="Logo"></a>
         </div>
   
         <div class="sub-brands">
           <div>
-              <a href="/Krishadha/index.html">Krishada</a>
+              <a href="/Krishadha/index.ejs">Krishadha</a>
           </div>
           <div class="divider"></div>
           <div>
-              <a href="/Naseefa/index.html">Naseefa</a>
+              <a href="/Naseefa/index.ejs">Naseefa</a>
           </div>
         </div>
   
         <div class="search-icon">
              <input type="text" placeholder="Try Searching Lehanga & Suits.. ">
              <img src="/Images/Prf.png" alt="profile" class="custom-icon profile">
-             <a href="/Checkout Page/cart-index.html"> <img src="Images/bg.png" alt="cart" class="custom-icon"></a>
+             <a href="/Checkout Page/cart-index.ejs"> <img src="Images/bg.png" alt="cart" class="custom-icon"></a>
         </div>
   
         <div class="menu">
@@ -87,61 +85,17 @@
           </form>
       </div>
      </div>
-      
-     <!-- Centered Heading -->
-     <div class="tag-container">
-      <p class="tag">New Arrivals</p>
-     </div>
-  
-     <div class="new-new">
-      <!-- Card 1 -->
-      <div class="card">
-          <img src="https://via.placeholder.com/300x200" alt="Example 1" class="card-img">
-          <h3>Example 1</h3>
-          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-          <div class="price">
-              <span class="original-price" id="originalPrice1"></span>
-              <span class="discounted-price" id="discountedPrice1"></span>
-          </div>
-      </div>
-  
-      <!-- Card 2 -->
-      <div class="card">
-          <img src="https://via.placeholder.com/300x200" alt="Example 2" class="card-img">
-          <h3>Example 2</h3>
-          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-          <div class="price">
-              <span class="original-price" id="originalPrice2"></span>
-              <span class="discounted-price" id="discountedPrice2"></span>
-          </div>
-      </div>
-  
-      <!-- Card 3 -->
-      <div class="card">
-          <img src="https://via.placeholder.com/300x200" alt="Example 3" class="card-img">
-          <h3>Example 3</h3>
-          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-          <div class="price">
-              <span class="original-price" id="originalPrice3"></span>
-              <span class="discounted-price" id="discountedPrice3"></span>
-          </div>
-      </div>
-  
-      <!-- Card 4 -->
-      <div class="card">
-          <img src="https://via.placeholder.com/300x200" alt="Example 4" class="card-img">
-          <h3>Example 4</h3>
-          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-          <div class="price">
-              <span class="original-price" id="originalPrice4"></span>
-              <span class="discounted-price" id="discountedPrice4"></span>
-          </div>
-      </div>
-     </div>
-  
-  
-  <!-- Footer Section -->
-  <footer class="footer">
+    <div class="our-story-page">
+        <h1>Our Story</h1>
+        <p>Founded in the heart of Punjab, Shiv Sundram was born out of a desire to bring unique, high-quality apparel to discerning customers. We believe in the power of fashion to tell a story, and our garments are crafted with that philosophy in mind.</p>
+        <h2>Our Mission</h2>
+        <p>Our mission is to create beautiful, sustainable fashion that makes our customers feel their best. We are committed to using the finest materials and ethical production practices to ensure every piece is made with care.</p>
+        <h2>Our Journey</h2>
+        <p>From our humble beginnings to becoming a beloved brand, our journey has been one of passion, perseverance, and a dedication to our craft. We invite you to join us on this journey and become a part of our story.</p>
+    </div>
+    
+    <!-- Footer Section -->
+<footer class="footer">
     <div class="footer-container">
         <!-- Column 1 -->
         <div class="footer-column">
@@ -154,8 +108,8 @@
         <div class="footer-column">
             <h4>SUPPORT</h4>
             <ul>
-                <li><a href="/FAQ's/faqs-index.html">FAQ's</a></li>
-                <li><a href="/Shipping & Returns/ship&return-index.html">Shipping & Returns</a></li>
+                <li><a href="FAQ's/faqs-index.html">FAQ's</a></li>
+                <li><a href="Shipping & Returns/ship&return-index.html">Shipping & Returns</a></li>
                 <!-- <li><a href="#">Order Status</a></li> -->
             </ul>
         </div>
@@ -164,19 +118,18 @@
         <div class="footer-column">
             <h4>ABOUT US</h4>
             <ul>
-                <li><a href="/Our Story/our-story-index.html">Our Story</a></li>
+                <li><a href="Our Story/our-story-index.html">Our Story</a></li>
                 <!-- <li><a href="#">Careers</a></li> -->
-                <li><a href="/Sustainability/sustainability-index.html">Sustainability</a></li>
+                <li><a href="./Sustainability/sustainability-index.html">Sustainability</a></li>
             </ul>
         </div>
     </div>
+  
     <!-- Copyright Section -->
     <div class="footer-copyright">
         <p>&copy; 2024 Shiv Sundram. All Rights Reserved.</p>
     </div>
   </footer>
-  
-      <script src="/Krishadha/script.js"></script>
-  
+<script src="./Our Story/our-story-script.js" ></script>
 </body>
 </html>
