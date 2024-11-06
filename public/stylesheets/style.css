@@ -11,7 +11,6 @@ html, body {
   overflow-x: hidden;
 }
 
-
 :root {
   --peach: #d4af37; 
   --main-font: myFont1;
@@ -50,8 +49,12 @@ html, body {
   background-color: #fff;
   border-bottom: 1px solid grey;
   display: grid;
+<<<<<<< HEAD:style.css
   grid-template-columns: 1fr 0.60fr 0fr;
 
+=======
+  grid-template-columns: 1fr 0.77fr 0fr;
+>>>>>>> d8598ad803600c5eb99a23c2383a901641ffc7cc:public/stylesheets/style.css
 }
 .logo{
   height: 8vh;
@@ -156,7 +159,12 @@ html, body {
 .search-icon img{
   height: 3vh;
   width: 3.vw;
+<<<<<<< HEAD:style.css
   opacity: 70%;
+=======
+  cursor: pointer;
+  opacity: 85%;
+>>>>>>> d8598ad803600c5eb99a23c2383a901641ffc7cc:public/stylesheets/style.css
   transition: all 0.3s ease;
 }
 #profile,#card{
