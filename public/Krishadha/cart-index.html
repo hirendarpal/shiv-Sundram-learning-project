@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Shopping Cart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>   
+ * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: var(--main-font);
+}
+
+:root {
+  --peach: #d4af37; 
+  --main-font: myFont1;
+}
+
+@font-face{
+  font-family: myFont1;
+  src: url("/Fonts/FuturaPTBook.otf"); 
+}
+
+.cart-wrapper{
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    width: 100%;
+}
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 30%;
+  width: 100%;
+  background-color: var(--peach);
+  text-align: center; 
+}
+.headline{
+  margin: 0 120px;
+}
+.navbar-container{
+  height: 12vh;
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.navbar{
+  height: 70%;
+  width: 100%;
+  background-color: #fff;
+  border-bottom: 1px solid grey;
+  display: grid;
+  grid-template-columns: 1fr 0.60fr 0fr;
+
+}
+.logo{
+  height: 8vh;
+  width: 7vw;
+  object-fit: cover;
+  object-position: center;
+}
+.logo img{
+  height: 100%;
+  width: 100%;
+}
+.sub-brands{
+  width: 10vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  margin-left: px;
+}
+.sub-brands a{
+  margin: 10px;
+  text-decoration: none;
+  color: black;
+}
+.sub-brands a:hover{
+  color: var(--peach);
+}
+.divider{
+  height: 20px;
+  width: 1px;
+  border: 1px solid black;
+}
+.search-icon{
+ width: 29vw;
+ display: flex;
+ align-items: center;
+ justify-content: space-around;
+}
+.dark-light{
+  height: 27px;
+  width: 4vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 15px;
+  border: 1px solid gray;
+  cursor: pointer;
+  position: relative;
+}
+
+.circle{
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  height: 22px;
+  width: 22px;
+  margin-left: 2px;
+  background-color: black;
+  border-radius: 50%;
+  transition: all 0.2s linear;
+}
+.circle-active{
+  transform: translateX(-150%);
+  background-color: white;
+  transition: all 0.2s linear;
+  z-index: 1;
+}
+.moon{
+  transform: rotate(110deg);
+  margin-left: 5px;
+  margin-top: 2px;
+}
+/* .sun-moon-image{
+  filter: drop-shadow(0px 0px 4px black);
+} */
+.light-dark-btn{
+  cursor: pointer;
+}
+.search-input{
+  height: 4.5vh;
+  width: 13vw;
+  border: 1px solid gray;
+  border-radius: 20px;
+  opacity: 0.6;
+}
+.search-input input{
+  height: 100%;
+  width: 100%;
+  padding: 10px;
+  border: none;
+  outline: none;
+  border-radius: 20px;
+}
+.icon-box{
+  height: 100%;
+  width: 5vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  object-fit: cover;
+  object-position: center;
+}
+.search-icon img{
+  height: 3vh;
+  width: 3.vw;
+  opacity: 70%;
+  transition: all 0.3s ease;
+}
+#profile,#card{
+  font-size: 1.1rem;
+  transition: all 0.3s linear;
+  cursor: pointer;
+}
+#profile:hover,#card:hover{
+  transform: scale(1.2);
+}
+
+.menu{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  display: none;
+}
+.menu i{
+  cursor: pointer;
+}
+
+/* Sidebar Styling */
+.sidebar{
+  height: 100vh;
+  width: 100%;
+  background-color: rgba(0, 0, 0,0.5);
+  position: absolute;
+  top: 0;
+  right: -100%;
+  z-index: 9;
+}
+.left{
+  right: 0;
+  transition: all 0.5s ease;
+}
+.sidebar-properties{
+  height: 100vh;
+  width: 80%;
+  color: black;
+  background-color: #fff;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  float: right;
+}
+.sidebar-properties h2{
+  padding: 10px;
+}
+.close-sidebar{
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+.sidebar ul li{
+  margin: 10px;
+  padding: 5px;
+  list-style: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 1.5rem;
+}
+.sidebar-properties ul li:hover{
+  background-color: var(--peach);
+}
+.icon-container{
+  width: 100%;
+  height: 5vh;
+  margin-top: 45vh;
+  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+.sidebar-properties p{
+  padding-top: 5vh;
+  text-align: center;
+}
+/* Sidebar styling end */
+
+/* first Image Slider Styling */
+
+.first-slider-container{
+  height: 70vh;
+  width: 70%;
+  margin-left: 15%;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  border-radius: 15px;
+  border: 1px solid gray;
+  overflow: hidden;
+}
+.first-right-image-slider{
+  height: 90%;
+  width: 35%;
+}
+.first-slider {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.first-slides {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  object-fit: cover;
+  object-position: center;
+  transition: 0.5s ease-in-out;
+}
+.first-slide {
+  min-height: 100%;
+  min-width: 100%;
+}
+.first-left-contant-store{ 
+  height: 90%;
+  width: 45%;
+}
+.first-left-contant-store h1{
+  text-align: center;
+  font-size: 3rem;
+  font-weight: 600;
+}
+.first-left-contant-store h3{
+  text-align: center;
+  font-size: 1.7rem;
+}
+.first-left-contant-store p{
+  padding-top: 3vh;
+  font-size: 1rem;
+}
+@media (max-width: 600px) {
+  .first-slider-container{
+    height: 80vh;
+    flex-direction: column;
+  }
+  .first-right-image-slider{
+    height: 55%;
+    width: 100%;
+  }
+  .first-left-contant-store{
+    height: 50%;
+    width: 100%;
+    overflow: hidden;
+  }
+  .first-left-contant-store h1{
+    font-size: 1.5rem;
+  }
+  .first-left-contant-store h3{
+    font-size: 1rem;
+  }
+  .first-left-contant-store p{
+    padding: 1vh;
+    font-size: 0.5rem;
+  }
+}
+
+/* first Image Slider Styling End */
+
+/* second Image slider styling */
+
+.second-slider-container{
+  height: 70vh;
+  width: 70%;
+  margin-top: 5vh;
+  margin-left: 15%;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  border-radius: 15px;
+  border: 1px solid gray;
+  overflow: hidden;
+}
+.second-right-image-slider{
+  height: 90%;
+  width: 35%;
+}
+.second-slider {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.second-slides {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  object-fit: cover;
+  object-position: center;
+  transition: 0.5s ease-in-out;
+}
+.second-slide {
+  min-height: 100%;
+  min-width: 100%;
+}
+.second-left-contant-store{ 
+  height: 90%;
+  width: 45%;
+}
+.second-left-contant-store h1{
+  text-align: center;
+  font-size: 3rem;
+  font-weight: 600;
+}
+.second-left-contant-store h3{
+  text-align: center;
+  font-size: 1.7rem;
+}
+.second-left-contant-store p{
+  padding-top: 3vh;
+  font-size: 1rem;
+}
+@media (max-width: 600px) {
+  .second-slider-container{
+    height: 80vh;
+    flex-direction: column;
+  }
+  .second-right-image-slider{
+    height: 55%;
+    width: 100%;
+  }
+  .second-left-contant-store{
+    height: 50%;
+    width: 100%;
+    overflow: hidden;
+  }
+  .second-left-contant-store h1{
+    font-size: 1.5rem;
+  }
+  .second-left-contant-store h3{
+    font-size: 1rem;
+  }
+  .second-left-contant-store p{
+    padding: 1vh;
+    font-size: 0.5rem;
+  }
+}
+
+/* second Image slider styling End */
+
+.over-lay{
+  height: 100vh;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: -110%;
+  z-index: 9;
+}
+.top{
+  top: 0%;
+  transition: all 0.5s ease ;
+}
+
+.login-form{
+  width: 28vw;
+  height: 57vh;
+  padding: 20px;
+  background-color: #fff;
+  color: black;
+  border-radius: 15px;
+  box-shadow: 0px 0px 15px gray;
+  position: relative;
+}
+.close-btn{
+  position: absolute;
+  right: 20px;
+  top: 10px;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+.input-box span{
+  font-size: 1.3rem;
+  font-family: var(--main-font);
+}
+.input-box img{
+  position: absolute;
+  top: 56%;
+  right: -4%;
+  opacity: 0.6;
+  cursor: pointer;
+}
+.sign-up{
+  position: absolute;
+  font-size: 1rem;
+  font-family: var(--main-font);
+  bottom: 10px;
+  left: 20px;
+}
+.sign-color{
+  color: rgb(43, 145, 229);
+  font-family: var(--main-font);
+}
+
+.input-box{
+  width: 90%;
+  position: relative;
+  margin: 1.5rem 0px;
+}
+.input-box img{
+  height: 20px;
+}
+.input-box input{
+  width: 111%;
+  font-size: 1rem;
+  font-family: var(--main-font);
+  padding: 10px;
+  outline: none;
+  border: 1px solid gray;
+  border-radius: 10px;
+}
+
+#login-btn{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 1.1vw;
+}
+#login-btn button{
+  padding: 10px 15px;
+  font-size: 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.login-form h2{
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .login-form{
+    width: 80vw;
+  }
+  .input-box input{
+    width: 100%;
+  }
+  .input-box img{
+    top: 50%;
+    right: 5%;
+  }
+  .input-box span{
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 1025px) {
+  .login-form{
+    width: 60vw;
+    padding: 20px;
+  }
+  .input-box{
+    margin: 30px 0px;
+  }
+  .input-box input{
+    width: 100%;
+  }
+  /*.input-box img{
+    top: 50%;
+    right: 5%;
+  }
+  .input-box span{
+    font-size: 1rem;
+  } */
+}
+
+/* Media Queries for Responsiveness */
+
+/* Small Devices (Tablets, 768px and below) */
+@media (max-width: 1160px) {
+  .navbar{
+    width: 100%;
+  }
+  .container{
+    width: 100%;
+  }
+}
+
+@media (max-width: 800px) {
+  .navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sub-brands {
+    display: none;
+  }
+  #profile,#card{
+    display: none;
+  }
+  .dark-light{
+    display: none;
+  }
+  .search-input{
+    width: 100%;
+  }
+  .menu{
+    display: block;
+    margin-right: 10px;
+  }
+}
+
+/* Extra Small Devices (Mobile, 480px and below) */
+@media (max-width: 480px) {
+  .logo {
+    height: 6vh;
+    width: 15vw;
+  }
+
+  .login-form {
+    width: 90vw;
+    height: auto;
+    padding: 15px;
+  }
+
+  .input-box span,
+  .input-box input {
+    font-size: 0.9rem;
+  }
+}
+
+        .cart-container {
+            display: flex;
+            flex-direction: column;
+            background-color: #fff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+            max-width: 800px;
+            width: 100%;
+            margin: auto;
+        }
+        .cart-header, .cart-item, .cart-summary {
+            padding: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+        .cart-header {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .cart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .cart-item img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        .cart-item-details {
+            flex: 1;
+            margin-left: 20px;
+        }
+        .cart-item-details h4 {
+            margin: 0;
+            font-size: 18px;
+        }
+        .cart-item-details p {
+            margin: 5px 0 0;
+            color: #666;
+        }
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+        }
+        .cart-item-quantity button {
+            background-color: #ddd;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+        .cart-item-quantity input {
+            width: 40px;
+            text-align: center;
+            border: 1px solid #ddd;
+            margin: 0 5px;
+        }
+        .cart-item-price {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .cart-summary {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            border-bottom: none;
+        }
+        .cart-summary div {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .cart-summary button {
+            align-self: flex-end; /* Moves the button to the right end */
+            background-color: #000;
+            color: #fff;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .cart-summary button:hover {
+            background-color: #333;
+        }
+
+        @media (max-width: 768px) {
+            .container{
+                max-width: 90%;
+            }
+            
+        }
+        
+        @media (max-width: 600px) {
+            .cart-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .cart-item-details {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+            .cart-item-quantity {
+                margin-top: 10px;
+            }
+        }
+
+        /* Footer Section */
+.footer {
+  background-color: #f7f7f5;
+  color: white;
+  padding: 40px 0;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.footer-column {
+  width: 30%;
+  margin-bottom: 20px;
+}
+
+.footer-column h4 {
+  margin-bottom: 10px;
+  color: black;
+  font-size: 1.2em;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column ul li {
+  margin-bottom: 8px;
+}
+
+.footer-column ul li a {
+  color: black;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-column ul li a:hover {
+  color: var(--peach);
+}
+
+/* Footer for smaller screens */
+@media (max-width: 768px) {
+  .footer-column {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+.footer p {
+  color: black;
+}
+
+.footer-copyright {
+  text-align: center;
+  margin-top: 20px;
+  border-top: 1px solid #555;
+  padding-top: 20px;
+}
+
+
+</style>
+</head>
+<body>
+
+    <div class="navbar-container">
+        <div class="container">
+          <div class="headline">Free shipping on orders above Rs. 500</div>
+        </div>
+          <div class="navbar">
+            <div class="logo">
+                 <img src="Krishadha/Images/LOGOS.png" alt="Logo">
+            </div>
+      
+            <div class="sub-brands">
+              <div>
+                  <a href="">Krishada</a>
+              </div>
+              <div class="divider"></div>
+              <div>
+                  <a href="">Naseefa</a>
+              </div>
+            </div>
+      
+            <div class="search-icon">
+                 <div class="search-input">
+                  <input type="text" placeholder="Try Searching Lehanga & Suits..">
+                 </div>
+                 <i class="fa-regular fa-user" id="profile"></i>
+                 <a href="/Checkout Page/cart-index.html"><i class="fa-solid fa-cart-shopping" id="cart"></i></a>
+                 <div class="dark-light">
+                  <div class="circle"></div>
+                  <img src="Images/moonb.png" alt="" class="moon"> 
+                  <img src="Images/sun.png" alt="" class="sun"> 
+               </div>
+            </div>
+      
+            <div class="menu">
+              <i class="fa-solid fa-bars"></i>
+            </div>
+          </div>
+      </div>
+
+    <div class="cart-wrapper">
+    <div class="cart-container">
+        <div class="cart-header">Shopping Cart</div>
+        <div class="cart-item">
+            <img src="shirt1.jpg" alt="Shirt">
+            <div class="cart-item-details">
+                <h4>Shirt</h4>
+                <p>Cotton T-shirt</p>
+            </div>
+            <div class="cart-item-quantity">
+                <button>-</button>
+                <input type="text" value="1">
+                <button>+</button>
+            </div>
+            <div class="cart-item-price">₹1000.00</div>
+        </div>
+        <div class="cart-item">
+            <img src="jeans.jpg" alt="Jeans">
+            <div class="cart-item-details">
+                <h4>Jeans</h4>
+                <p>Denim Jeans</p>
+            </div>
+            <div class="cart-item-quantity">
+                <button>-</button>
+                <input type="text" value="1">
+                <button>+</button>
+            </div>
+            <div class="cart-item-price">₹1500.00</div>
+        </div>
+        <div class="cart-summary">
+            <div>
+                <span>Subtotal</span>
+                <span>₹2500.00</span>
+            </div>
+            <div>
+                <span>Shipping</span>
+                <span>₹100.00</span>
+            </div>
+            <div>
+                <span>Total</span>
+                <span>₹2600.00</span>
+            </div>
+            <button>CHECKOUT</button>
+        </div>
+    </div>
+</div>
+
+    <!-- Footer Section -->
+<footer class="footer">
+    <div class="footer-container">
+        <!-- Column 1 -->
+        <div class="footer-column">
+            <h4>CONTACT US</h4>
+            <p>Email: support@shivsundram.com</p>
+            <p>Phone: +91 9876543210</p>
+        </div>
+  
+        <!-- Column 2 -->
+        <div class="footer-column">
+            <h4>SUPPORT</h4>
+            <ul>
+                <li><a href="FAQ's/faqs-index.html">FAQ's</a></li>
+                <li><a href="Shipping & Returns/ship&return-index.html">Shipping & Returns</a></li>
+                <!-- <li><a href="#">Order Status</a></li> -->
+            </ul>
+        </div>
+  
+        <!-- Column 3 -->
+        <div class="footer-column">
+            <h4>ABOUT US</h4>
+            <ul>
+                <li><a href="Our Story/our-story-index.html">Our Story</a></li>
+                <!-- <li><a href="#">Careers</a></li> -->
+                <li><a href="Sustainability/sustainability-index.html">Sustainability</a></li>
+            </ul>
+        </div>
+    </div>
+  
+    <!-- Copyright Section -->
+    <div class="footer-copyright">
+        <p>&copy; 2024 Shiv Sundram. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

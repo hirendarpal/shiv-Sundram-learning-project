@@ -13,8 +13,8 @@ for (let i = 1; i <= 4; i++) {
     let originalPrice = generateRandomPrice(1000, 5000); // Random price between 1000 and 5000
     let discountedPrice = calculateDiscount(originalPrice, 30); // 30% off
 
-    document.getElementById(`originalPrice${i}`).textContent = `₹${originalPrice}`;
-    document.getElementById(`discountedPrice${i}`).textContent = `₹${discountedPrice.toFixed(2)}`;
+    //document.getElementById(`originalPrice${i}`).textContent = `₹${originalPrice}`;
+    //document.getElementById(`discountedPrice${i}`).textContent = `₹${discountedPrice.toFixed(2)}`;
 }
 
 function toggleMenu() {
@@ -24,16 +24,16 @@ function toggleMenu() {
 
 const overlay = document.querySelector(".over-lay");
 const closebtn = document.querySelector(".close-btn");
-const profile = document.querySelector(".profile");
+const profile = document.querySelector("#profile");
 const body = document.querySelector("body");
 const password = document.querySelector("#password");
 const EyeIcon = document.querySelector("#eye-icon");
 const Bar = document.querySelector(".menu");
 const IconBox = document.querySelector(".icon-box");
-const SubBrand = document.querySelector(".sub-brands")
+const SubBrand = document.querySelector(".sub-brands");
 const sidebar = document.querySelector(".sidebar");
 const closeSidebar = document.querySelector(".close-sidebar i");
-const profileInner = document.querySelector(".profile-inner")
+const profileInner = document.querySelector(".profile-inner");
 
 
 profile.addEventListener("click",() => {
@@ -120,3 +120,79 @@ function showSlide2() {
 }
 
 setInterval(showSlide2, 3000);
+
+// Dark Light Mode
+
+const DarkLightbtn = document.querySelector(".light-dark-btn");
+const sunmoonimg = document.querySelector(".sun-moon-image");
+const DarkLightContainer = document.querySelector(".dark-light");
+const navbar = document.querySelector(".navbar");
+const serachInput = document.querySelector(".search-input input");
+const customIcon = document.querySelectorAll(".custom-icon");
+const SubBrandA = document.querySelectorAll(".sub-brands a");
+const Tag = document.querySelector(".tag");
+const footer = document.querySelector(".footer");
+const footerP = document.querySelectorAll(".footer p");
+const footerh4 = document.querySelectorAll(".footer h4");
+const footerA = document.querySelectorAll(".footer a");
+const circle = document.querySelector(".circle");
+const cart = document.querySelector("#cart");
+
+
+let Dark = true;
+
+DarkLightContainer.addEventListener("click",() => {
+    if(Dark === true){
+        circle.classList.add("circle-active")
+        cart.style.color = "white";
+        DarkLightContainer.style.backgroundColor = "var(--Dark)";
+        body.style.backgroundColor = "var(--Dark)";
+        navbar.style.backgroundColor = "var(--Dark)";
+        navbar.style.color = "white";
+        body.style.color = "white";
+        serachInput.style.backgroundColor = "var(--Dark)";
+        serachInput.style.border = "1px solid white"
+        serachInput.style.color = "white";
+        SubBrandA[0].style.color = "white";
+        SubBrandA[1].style.color = "white";
+        Tag.style.color = "white";
+        footer.style.backgroundColor = "var(--Dark)";
+        footerP[0].style.color = "white";
+        footerP[1].style.color = "white";
+        footerP[2].style.color = "white";
+        footerh4[0].style.color = "white";
+        footerh4[1].style.color = "white";
+        footerh4[2].style.color = "white";
+        footerA[0].style.color = "white";
+        footerA[1].style.color = "white";
+        footerA[2].style.color = "white";
+        footerA[3].style.color = "white";
+        Dark = false;   
+    }else{
+        Dark = true;
+        circle.classList.remove("circle-active");
+        cart.style.color = "black"
+        DarkLightContainer.style.backgroundColor = "white";
+        body.style.backgroundColor = "white";
+        body.style.color = "black";
+        navbar.style.backgroundColor = "white";
+        navbar.style.color = "black"
+        serachInput.style.backgroundColor = "white";
+        serachInput.style.border = "1px solid black";
+        serachInput.style.color = "black";
+        SubBrandA[0].style.color = "black";
+        SubBrandA[1].style.color = "black";
+        Tag.style.color = "black";
+        footer.style.backgroundColor = "#f7f7f5"
+        footerP[0].style.color = "black";
+        footerP[1].style.color = "black";
+        footerP[2].style.color = "black";
+        footerh4[0].style.color = "black";
+        footerh4[1].style.color = "black";
+        footerh4[2].style.color = "black";
+        footerA[0].style.color = "black";
+        footerA[1].style.color = "black";
+        footerA[2].style.color = "black";
+        footerA[3].style.color = "black" 
+    }
+})
