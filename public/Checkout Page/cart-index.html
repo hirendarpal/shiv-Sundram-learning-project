@@ -26,6 +26,7 @@ html, body {
 :root {
   --peach: #d4af37; 
   --main-font: myFont1;
+  --Dark: #121212;
 }
 
 @font-face{
@@ -54,7 +55,7 @@ html, body {
   width: 100%;
   border-bottom: 1px solid grey;
   display: grid;
-  grid-template-columns: 1fr 0.77fr 0fr;
+  grid-template-columns: 1fr 0.60fr 0fr;
 }
 .logo{
   height: 8vh;
@@ -86,8 +87,56 @@ html, body {
   width: 1px;
   border: 1px solid black;
 }
+.dark-light{
+  height: 27px;
+  width: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  border-radius: 15px;
+  border: 1px solid gray;
+  cursor: pointer;
+  position: relative;
+}
+
+.circle{
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  height: 21px;
+  width: 21px;
+  margin-left: 2px;
+  background-color: black;
+  border-radius: 50%;
+  transition: all 0.2s linear;
+}
+.circle-active{
+  transform: translateX(-170%);
+  background-color: white;
+  transition: all 0.2s linear;
+  z-index: 1;
+}
+.moon{
+  transform: rotate(110deg);
+  margin-top: 2px;
+}
+
+.light-dark-btn{
+  cursor: pointer;
+}
+#profile,#cart{
+  font-size: 1.1rem;
+  transition: all 0.3s linear;
+  cursor: pointer;
+}
+#profile:hover,#cart:hover{
+  transform: scale(1.2);
+}
+#cart{
+  color: black;
+}
 .search-icon{
-  width: 20vw;
+  width: 29vw;
  display: flex;
  align-items: center;
  justify-content: space-around;
@@ -109,15 +158,13 @@ html, body {
   object-position: center;
 }
 .search-icon img{
-  height: 4.2vh;
+  height: 3vh;
   width: 3.vw;
   cursor: pointer;
   opacity: 85%;
   transition: all 0.3s ease;
 }
-.search-icon img:hover{
-  transform: scale(1.1);
-}
+
 .menu{
   display: flex;
   align-items: center;
@@ -190,6 +237,7 @@ html, body {
   height: 100vh;
   width: 100%;
   background-color: rgba(0, 0, 0, 0.4);
+  color: black;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -356,6 +404,7 @@ html, body {
             flex-direction: column;
             background-color: #fff;
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            color: black;
             border-radius: 8px;
             overflow: hidden;
             max-width: 800px;
@@ -476,6 +525,7 @@ html, body {
 .footer-column {
   width: 30%;
   margin-bottom: 20px;
+  padding-left: 10%;
 }
 
 .footer-column h4 {
@@ -548,9 +598,16 @@ html, body {
         </div>
   
         <div class="search-icon">
-             <input type="text" placeholder="Try Searching Lehanga & Suits.. ">
-             <img src="/Images/Prf.png" alt="profile" class="custom-icon profile">
-             <a href="/Checkout Page/cart-index.html"> <img src="Images/bg.png" alt="Cart" class="custom-icon"> </a>
+          <div class="search-input">
+            <input type="text" placeholder="Try Searching Lehanga & Suits.. " >
+         </div>
+         <i class="fa-regular fa-user" id="profile"></i>
+         <a href="./Checkout Page/cart-index.html"><i class="fa-solid fa-cart-shopping" id="cart" onclick=""></i></a>   
+         <div class="dark-light">
+          <img src="/images/moonb.png" alt="" class="moon">  
+          <img src="/images/sun.png" alt="">  
+          <div class="circle"></div>
+         </div>
         </div>
   
         <div class="menu">
@@ -690,6 +747,6 @@ html, body {
     </div>
   </footer>
 
-  <script src="/Checkout Page/cart-script.js"></script>
+  <script src="cart-script.js"></script>
 </body>
 </html>
