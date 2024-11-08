@@ -14,6 +14,7 @@ html, body {
 :root {
   --peach: #d4af37; 
   --main-font: myFont1;
+  --Dark: #121212;
 }
 
 @font-face{
@@ -36,13 +37,17 @@ html, body {
 .navbar-container{
   height: 12vh;
   width: 100%;
+  background-color: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 2;
 }
 .navbar{
   height: 70%;
   width: 100%;
   border-bottom: 1px solid grey;
   display: grid;
-  grid-template-columns: 1fr 0.77fr 0fr;
+  grid-template-columns: 1fr 0.60fr 0fr;
 }
 .logo{
   height: 8vh;
@@ -75,7 +80,7 @@ html, body {
   border: 1px solid black;
 }
 .search-icon{
-  width: 20vw;
+  width: 29vw;
  display: flex;
  align-items: center;
  justify-content: space-around;
@@ -97,14 +102,59 @@ html, body {
   object-position: center;
 }
 .search-icon img{
-  height: 4.2vh;
+  height: 3vh;
   width: 3.vw;
   cursor: pointer;
   opacity: 85%;
   transition: all 0.3s ease;
 }
-.search-icon img:hover{
-  transform: scale(1.1);
+#profile,#cart{
+  font-size: 1.1rem;
+  transition: all 0.3s linear;
+  cursor: pointer;
+}
+#profile:hover,#cart:hover{
+  transform: scale(1.2);
+}
+#cart{
+  color: black;
+}
+.dark-light{
+  height: 27px;
+  width: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  border-radius: 15px;
+  border: 1px solid gray;
+  cursor: pointer;
+  position: relative;
+}
+
+.circle{
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  height: 21px;
+  width: 21px;
+  margin-left: 2px;
+  background-color: black;
+  border-radius: 50%;
+  transition: all 0.2s linear;
+}
+.circle-active{
+  transform: translateX(-170%);
+  background-color: white;
+  transition: all 0.2s linear;
+  z-index: 1;
+}
+.moon{
+  transform: rotate(110deg);
+  margin-top: 2px;
+}
+
+.light-dark-btn{
+  cursor: pointer;
 }
 .menu{
   display: flex;
@@ -291,9 +341,6 @@ html, body {
   .container{
     width: 100%;
   }
-  .search-icon{
-    margin-right: 80px;
-  }
 }
 @media (max-width: 800px) {
   .navbar {
@@ -449,6 +496,7 @@ html, body {
 .footer-column {
   width: 30%;
   margin-bottom: 20px;
+  padding-left: 10%;
 }
 
 .footer-column h4 {
