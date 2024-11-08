@@ -136,17 +136,24 @@ html, body {
   color: black;
 }
 .search-icon{
-  width: 29vw;
+ width: 29vw;
  display: flex;
  align-items: center;
  justify-content: space-around;
 }
-.search-icon input{
+.search-input{
+  height: 4.5vh;
+  width: 13vw;
+  border: 1px solid gray;
+  border-radius: 20px;
+}
+.search-input input{
+  height: 100%;
+  width: 100%;
   padding: 10px;
-  border: 1px solid rgb(188, 188, 188) ;
+  border: none;
   outline: none;
-  border-radius: 25px;
-  font-family: var(--main-font);
+  border-radius: 20px;
 }
 .icon-box{
   height: 100%;
@@ -182,11 +189,15 @@ html, body {
   background-color: rgba(0, 0, 0,0.5);
   position: absolute;
   top: 0;
-  right: -100%;
+  right: 0;
+  transform: translateX(-100%);
+  transition: 0.4s ease;
   z-index: 7;
 }
 .left{
-  right: 0;
+  top: 0;
+  right: 100%;
+  transform: translateX(100%);
   transition: all 0.5s ease;
 }
 .sidebar-properties{
@@ -278,6 +289,13 @@ html, body {
   opacity: 0.6;
   cursor: pointer;
 }
+.forget{
+  margin: 0;
+  padding: 0;
+  color: rgb(43, 145, 229);
+  font-family: var(--main-font);
+  padding-right: 15px;
+}
 .sign-up{
   position: absolute;
   font-size: 1rem;
@@ -332,7 +350,7 @@ html, body {
     width: 100%;
   }
   .input-box img{
-    top: 50%;
+    top: 37%;
     right: 5%;
   }
   .input-box span{
@@ -351,9 +369,6 @@ html, body {
   .container{
     width: 100%;
   }
-  .search-icon{
-    margin-right: 80px;
-  }
 }
 @media (max-width: 800px) {
   .navbar {
@@ -364,15 +379,20 @@ html, body {
   .sub-brands {
     display: none;
   }
-  .custom-icon {
+  #profile,#cart{
     display: none;
+  }
+  .dark-light{
+    display: none;
+  }
+  .search-input{
+    width: 100%;
   }
   .menu{
     display: block;
     margin-right: 10px;
   }
 }
-
 /* Extra Small Devices (Mobile, 480px and below) */
 @media (max-width: 480px) {
   .logo {
@@ -485,13 +505,6 @@ html, body {
         .cart-summary button:hover {
             background-color: #333;
         }
-
-        @media (max-width: 768px) {
-            .container{
-                max-width: 90%;
-            }
-            
-        }
         
         @media (max-width: 600px) {
             .cart-item {
@@ -602,7 +615,7 @@ html, body {
             <input type="text" placeholder="Try Searching Lehanga & Suits.. " >
          </div>
          <i class="fa-regular fa-user" id="profile"></i>
-         <a href="./Checkout Page/cart-index.html"><i class="fa-solid fa-cart-shopping" id="cart" onclick=""></i></a>   
+         <a href="./Checkout Page/cart-index.html"><i class="fa-solid fa-cart-shopping" id="cart"></i></a>   
          <div class="dark-light">
           <img src="/images/moonb.png" alt="" class="moon">  
           <img src="/images/sun.png" alt="">  
@@ -654,6 +667,7 @@ html, body {
                   <span>Password</span><br>
                   <input type="password" placeholder="Password" id="password">
                   <img src="Images/hide.png" alt="" id="eye-icon">
+                  <span class="forget">Forget Password?</span>
               </div>
               <div class="input-box" id="login-btn">
                   <button>Login</button>

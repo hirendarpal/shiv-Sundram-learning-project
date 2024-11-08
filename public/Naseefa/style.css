@@ -85,12 +85,19 @@ html, body {
  align-items: center;
  justify-content: space-around;
 }
-.search-icon input{
+.search-input{
+  height: 4.5vh;
+  width: 13vw;
+  border: 1px solid gray;
+  border-radius: 20px;
+}
+.search-input input{
+  height: 100%;
+  width: 100%;
   padding: 10px;
-  border: 1px solid rgb(188, 188, 188) ;
+  border: none;
   outline: none;
-  border-radius: 25px;
-  font-family: var(--main-font);
+  border-radius: 20px;
 }
 .icon-box{
   height: 100%;
@@ -156,6 +163,7 @@ html, body {
 .light-dark-btn{
   cursor: pointer;
 }
+
 .menu{
   display: flex;
   align-items: center;
@@ -173,12 +181,16 @@ html, body {
   background-color: rgba(0, 0, 0,0.5);
   position: absolute;
   top: 0;
-  right: -100%;
-  z-index: 7;
+  right: 0;
+  transform: translateX(-100%);
+  transition: all 0.4s ease;
+  z-index: 9;
 }
 .left{
-  right: 0;
-  transition: all 0.5s ease;
+  top: 0;
+  right: 100%;
+  transform: translateX(100%);
+  transition: all 0.4s ease;
 }
 .sidebar-properties{
   height: 100vh;
@@ -268,6 +280,13 @@ html, body {
   opacity: 0.6;
   cursor: pointer;
 }
+.forget{
+  margin: 0;
+  padding: 0;
+  color: rgb(43, 145, 229);
+  font-family: var(--main-font);
+  padding-right: 15px;
+}
 .sign-up{
   position: absolute;
   font-size: 1rem;
@@ -322,7 +341,7 @@ html, body {
     width: 100%;
   }
   .input-box img{
-    top: 50%;
+    top: 37%;
     right: 5%;
   }
   .input-box span{
@@ -351,8 +370,14 @@ html, body {
   .sub-brands {
     display: none;
   }
-  .custom-icon {
+  #profile,#cart{
     display: none;
+  }
+  .dark-light{
+    display: none;
+  }
+  .search-input{
+    width: 100%;
   }
   .menu{
     display: block;
@@ -529,6 +554,7 @@ html, body {
   .footer-column {
     width: 100%;
     text-align: center;
+    padding-left: 5%;
   }
 }
 

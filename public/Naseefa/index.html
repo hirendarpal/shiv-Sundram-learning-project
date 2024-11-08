@@ -38,7 +38,7 @@
                 <input type="text" placeholder="Try Searching Lehanga & Suits.. " >
              </div>
              <i class="fa-regular fa-user" id="profile"></i>
-             <a href="./Checkout Page/cart-index.html"><i class="fa-solid fa-cart-shopping" id="cart" onclick=""></i></a>   
+             <a href="./Checkout Page/cart-index.html"><i class="fa-solid fa-cart-shopping" id="cart"></i></a>   
              <div class="dark-light">
               <img src="/images/moonb.png" alt="" class="moon">  
               <img src="/images/sun.png" alt="">  
@@ -90,6 +90,7 @@
                   <span>Password</span><br>
                   <input type="password" placeholder="Password" id="password">
                   <img src="/Images/hide.png" alt="" id="eye-icon">
+                  <span class="forget">Forgot Password?</span>
               </div>
               <div class="input-box" id="login-btn">
                   <button>Login</button>
@@ -103,52 +104,398 @@
      <div class="tag-container">
       <p class="tag">New Arrivals</p>
      </div>
-  
+
+
      <div class="new-new">
-      <!-- Card 1 -->
-      <div class="card">
+        <!-- Card 1 -->
+        <div class="card">
+            <img src="https://via.placeholder.com/300x200" alt="Example 1" class="card-img">
+            <h3>Example 1</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+            <div class="price">
+                <span class="original-price" id="originalPrice1"></span>
+                <span class="discounted-price" id="discountedPrice1"></span>
+            </div>
+        </div>
+    
+        <!-- Card 2 -->
+        <div class="card">
+            <img src="https://via.placeholder.com/300x200" alt="Example 2" class="card-img">
+            <h3>Example 2</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+            <div class="price">
+                <span class="original-price" id="originalPrice2"></span>
+                <span class="discounted-price" id="discountedPrice2"></span>
+            </div>
+        </div>
+    
+        <!-- Card 3 -->
+        <div class="card">
+            <img src="https://via.placeholder.com/300x200" alt="Example 3" class="card-img">
+            <h3>Example 3</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+            <div class="price">
+                <span class="original-price" id="originalPrice3"></span>
+                <span class="discounted-price" id="discountedPrice3"></span>
+            </div>
+        </div>
+    
+        <!-- Card 4 -->
+        <div class="card">
+            <img src="https://via.placeholder.com/300x200" alt="Example 4" class="card-img">
+            <h3>Example 4</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+            <div class="price">
+                <span class="original-price" id="originalPrice4"></span>
+                <span class="discounted-price" id="discountedPrice4"></span>
+            </div>
+        </div>
+  
+        <div class="card">
           <img src="https://via.placeholder.com/300x200" alt="Example 1" class="card-img">
-          <h3>Example 1</h3>
+          <h3>Example 5</h3>
           <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
           <div class="price">
               <span class="original-price" id="originalPrice1"></span>
               <span class="discounted-price" id="discountedPrice1"></span>
           </div>
-      </div>
+        </div>
   
-      <!-- Card 2 -->
-      <div class="card">
+        <!-- Card 2 -->
+        <div class="card">
           <img src="https://via.placeholder.com/300x200" alt="Example 2" class="card-img">
-          <h3>Example 2</h3>
+          <h3>Example 6</h3>
           <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
           <div class="price">
               <span class="original-price" id="originalPrice2"></span>
               <span class="discounted-price" id="discountedPrice2"></span>
           </div>
-      </div>
+        </div>
   
-      <!-- Card 3 -->
-      <div class="card">
+        <!-- Card 3 -->
+        <div class="card">
           <img src="https://via.placeholder.com/300x200" alt="Example 3" class="card-img">
-          <h3>Example 3</h3>
+          <h3>Example 7</h3>
           <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
           <div class="price">
               <span class="original-price" id="originalPrice3"></span>
               <span class="discounted-price" id="discountedPrice3"></span>
           </div>
-      </div>
+        </div>
   
-      <!-- Card 4 -->
-      <div class="card">
+        <!-- Card 4 -->
+        <div class="card">
           <img src="https://via.placeholder.com/300x200" alt="Example 4" class="card-img">
-          <h3>Example 4</h3>
+          <h3>Example 8</h3>
           <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
           <div class="price">
               <span class="original-price" id="originalPrice4"></span>
               <span class="discounted-price" id="discountedPrice4"></span>
           </div>
+        </div>
+  
+        <div class="card">
+          <img src="https://via.placeholder.com/300x200" alt="Example 1" class="card-img">
+          <h3>Example 9</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <div class="price">
+              <span class="original-price" id="originalPrice1"></span>
+              <span class="discounted-price" id="discountedPrice1"></span>
+          </div>
+        </div>
+  
+        <!-- Card 2 -->
+        <div class="card">
+          <img src="https://via.placeholder.com/300x200" alt="Example 2" class="card-img">
+          <h3>Example 10</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <div class="price">
+              <span class="original-price" id="originalPrice2"></span>
+              <span class="discounted-price" id="discountedPrice2"></span>
+          </div>
+        </div>
+  
+        <!-- Card 3 -->
+        <div class="card">
+          <img src="https://via.placeholder.com/300x200" alt="Example 3" class="card-img">
+          <h3>Example 11</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <div class="price">
+              <span class="original-price" id="originalPrice3"></span>
+              <span class="discounted-price" id="discountedPrice3"></span>
+          </div>
+        </div>
+  
+        <!-- Card 4 -->
+        <div class="card">
+          <img src="https://via.placeholder.com/300x200" alt="Example 4" class="card-img">
+          <h3>Example 12</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <div class="price">
+              <span class="original-price" id="originalPrice4"></span>
+              <span class="discounted-price" id="discountedPrice4"></span>
+          </div>
+        </div>
+  
+        <div class="card">
+          <img src="https://via.placeholder.com/300x200" alt="Example 1" class="card-img">
+          <h3>Example 13</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <div class="price">
+              <span class="original-price" id="originalPrice1"></span>
+              <span class="discounted-price" id="discountedPrice1"></span>
+          </div>
+        </div>
+  
+        <!-- Card 2 -->
+        <div class="card">
+          <img src="https://via.placeholder.com/300x200" alt="Example 2" class="card-img">
+          <h3>Example 14</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <div class="price">
+              <span class="original-price" id="originalPrice2"></span>
+              <span class="discounted-price" id="discountedPrice2"></span>
+          </div>
+        </div>
+  
+        <!-- Card 3 -->
+        <div class="card">
+          <img src="https://via.placeholder.com/300x200" alt="Example 3" class="card-img">
+          <h3>Example 15</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <div class="price">
+              <span class="original-price" id="originalPrice3"></span>
+              <span class="discounted-price" id="discountedPrice3"></span>
+          </div>
+        </div>
+  
+        <!-- Card 4 -->
+        <div class="card">
+          <img src="https://via.placeholder.com/300x200" alt="Example 4" class="card-img">
+          <h3>Example 16</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <div class="price">
+              <span class="original-price" id="originalPrice4"></span>
+              <span class="discounted-price" id="discountedPrice4"></span>
+          </div>
+        </div>
+  
+        <div class="card">
+          <img src="https://via.placeholder.com/300x200" alt="Example 1" class="card-img">
+          <h3>Example 17</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <div class="price">
+              <span class="original-price" id="originalPrice1"></span>
+              <span class="discounted-price" id="discountedPrice1"></span>
+          </div>
+        </div>
+  
+        <!-- Card 2 -->
+        <div class="card">
+          <img src="https://via.placeholder.com/300x200" alt="Example 2" class="card-img">
+          <h3>Example 18</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <div class="price">
+              <span class="original-price" id="originalPrice2"></span>
+              <span class="discounted-price" id="discountedPrice2"></span>
+          </div>
+        </div>
+  
+        <!-- Card 3 -->
+        <div class="card">
+          <img src="https://via.placeholder.com/300x200" alt="Example 3" class="card-img">
+          <h3>Example 19</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <div class="price">
+              <span class="original-price" id="originalPrice3"></span>
+              <span class="discounted-price" id="discountedPrice3"></span>
+          </div>
+        </div>
+  
+        <!-- Card 4 -->
+        <div class="card">
+          <img src="https://via.placeholder.com/300x200" alt="Example 4" class="card-img">
+          <h3>Example 20</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <div class="price">
+              <span class="original-price" id="originalPrice4"></span>
+              <span class="discounted-price" id="discountedPrice4"></span>
+          </div>
+        </div>
+  
+        <div class="card">
+          <img src="https://via.placeholder.com/300x200" alt="Example 1" class="card-img">
+          <h3>Example 21</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <div class="price">
+              <span class="original-price" id="originalPrice1"></span>
+              <span class="discounted-price" id="discountedPrice1"></span>
+          </div>
+        </div>
+  
+        <!-- Card 2 -->
+        <div class="card">
+          <img src="https://via.placeholder.com/300x200" alt="Example 2" class="card-img">
+          <h3>Example 22</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <div class="price">
+              <span class="original-price" id="originalPrice2"></span>
+              <span class="discounted-price" id="discountedPrice2"></span>
+          </div>
+        </div>
+  
+        <!-- Card 3 -->
+        <div class="card">
+          <img src="https://via.placeholder.com/300x200" alt="Example 3" class="card-img">
+          <h3>Example 23</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <div class="price">
+              <span class="original-price" id="originalPrice3"></span>
+              <span class="discounted-price" id="discountedPrice3"></span>
+          </div>
+        </div>
+  
+        <!-- Card 4 -->
+        <div class="card">
+          <img src="https://via.placeholder.com/300x200" alt="Example 4" class="card-img">
+          <h3>Example 24</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <div class="price">
+              <span class="original-price" id="originalPrice4"></span>
+              <span class="discounted-price" id="discountedPrice4"></span>
+          </div>
+        </div>
+  
+        <div class="card">
+          <img src="https://via.placeholder.com/300x200" alt="Example 1" class="card-img">
+          <h3>Example 25</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <div class="price">
+              <span class="original-price" id="originalPrice1"></span>
+              <span class="discounted-price" id="discountedPrice1"></span>
+          </div>
+        </div>
+  
+        <!-- Card 2 -->
+        <div class="card">
+          <img src="https://via.placeholder.com/300x200" alt="Example 2" class="card-img">
+          <h3>Example 26</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <div class="price">
+              <span class="original-price" id="originalPrice2"></span>
+              <span class="discounted-price" id="discountedPrice2"></span>
+          </div>
+        </div>
+  
+        <!-- Card 3 -->
+        <div class="card">
+          <img src="https://via.placeholder.com/300x200" alt="Example 3" class="card-img">
+          <h3>Example 27</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <div class="price">
+              <span class="original-price" id="originalPrice3"></span>
+              <span class="discounted-price" id="discountedPrice3"></span>
+          </div>
+        </div>
+  
+        <!-- Card 4 -->
+        <div class="card">
+          <img src="https://via.placeholder.com/300x200" alt="Example 4" class="card-img">
+          <h3>Example 28</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <div class="price">
+              <span class="original-price" id="originalPrice4"></span>
+              <span class="discounted-price" id="discountedPrice4"></span>
+          </div>
+        </div>
+  
+        <div class="card">
+          <img src="https://via.placeholder.com/300x200" alt="Example 1" class="card-img">
+          <h3>Example 29</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <div class="price">
+              <span class="original-price" id="originalPrice1"></span>
+              <span class="discounted-price" id="discountedPrice1"></span>
+          </div>
+        </div>
+  
+        <!-- Card 2 -->
+        <div class="card">
+          <img src="https://via.placeholder.com/300x200" alt="Example 2" class="card-img">
+          <h3>Example 30</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <div class="price">
+              <span class="original-price" id="originalPrice2"></span>
+              <span class="discounted-price" id="discountedPrice2"></span>
+          </div>
+        </div>
+  
+        <!-- Card 3 -->
+        <div class="card">
+          <img src="https://via.placeholder.com/300x200" alt="Example 3" class="card-img">
+          <h3>Example 31</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <div class="price">
+              <span class="original-price" id="originalPrice3"></span>
+              <span class="discounted-price" id="discountedPrice3"></span>
+          </div>
+        </div>
+  
+        <!-- Card 4 -->
+        <div class="card">
+          <img src="https://via.placeholder.com/300x200" alt="Example 4" class="card-img">
+          <h3>Example 32</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <div class="price">
+              <span class="original-price" id="originalPrice4"></span>
+              <span class="discounted-price" id="discountedPrice4"></span>
+          </div>
+        </div>
+  
+        <div class="card">
+          <img src="https://via.placeholder.com/300x200" alt="Example 1" class="card-img">
+          <h3>Example 33</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <div class="price">
+              <span class="original-price" id="originalPrice1"></span>
+              <span class="discounted-price" id="discountedPrice1"></span>
+          </div>
+        </div>
+  
+        <!-- Card 2 -->
+        <div class="card">
+          <img src="https://via.placeholder.com/300x200" alt="Example 2" class="card-img">
+          <h3>Example 34</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <div class="price">
+              <span class="original-price" id="originalPrice2"></span>
+              <span class="discounted-price" id="discountedPrice2"></span>
+          </div>
+        </div>
+  
+        <!-- Card 3 -->
+        <div class="card">
+          <img src="https://via.placeholder.com/300x200" alt="Example 3" class="card-img">
+          <h3>Example 35</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <div class="price">
+              <span class="original-price" id="originalPrice3"></span>
+              <span class="discounted-price" id="discountedPrice3"></span>
+          </div>
+        </div>
+  
+        <!-- Card 4 -->
+        <div class="card">
+          <img src="https://via.placeholder.com/300x200" alt="Example 4" class="card-img">
+          <h3>Example 36</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <div class="price">
+              <span class="original-price" id="originalPrice4"></span>
+              <span class="discounted-price" id="discountedPrice4"></span>
+          </div>
+        </div>
+  
       </div>
-     </div>
   
   
   <!-- Footer Section -->
@@ -187,7 +534,7 @@
     </div>
   </footer>
   
-      <script src="/javascripts/script.js"></script>
+      <script src="script.js"></script>
   
 </body>
 </html>
