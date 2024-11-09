@@ -253,7 +253,7 @@ html, body {
 
 .login-form{
   width: 28vw;
-  height: 57vh;
+  height: 53vh;
   padding: 20px;
   background-color: #fff;
   border-radius: 15px;
@@ -274,7 +274,7 @@ html, body {
 }
 .input-box img{
   position: absolute;
-  top: 56%;
+  top: 40%;
   right: -4%;
   opacity: 0.6;
   cursor: pointer;
@@ -301,7 +301,7 @@ html, body {
 }
 .input-box input{
   width: 111%;
-  font-size: 1.5rem;
+  font-size: 1rem;
   font-family: var(--main-font);
   padding: 10px;
   outline: none;
@@ -311,15 +311,16 @@ html, body {
 .forget{
   margin: 0;
   padding: 0;
+  font-size: 1rem;
   color: rgb(43, 145, 229);
   font-family: var(--main-font);
-  padding-right: 15px;
 }
 #login-btn{
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-left: 1.1vw;
+  /* margin-left: 1.1vw;  */
 }
 #login-btn button{
   padding: 10px 15px;
@@ -378,9 +379,19 @@ html, body {
   .search-input{
     width: 100%;
   }
+  .input-box{
+    width: 100%;
+  }
   .menu{
     display: block;
     margin-right: 10px;
+  }
+  .forget{
+    padding-top: 6px;
+    font-size: 0.7rem;
+  }
+  .sign-up{
+    font-size: 0.8rem;
   }
 }
 
