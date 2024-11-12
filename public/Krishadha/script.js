@@ -101,13 +101,20 @@ const footerA = document.querySelectorAll(".footer a");
 const circle = document.querySelector(".circle");
 const cart = document.querySelector("#cart");
 const headline = document.querySelector(".headline");
+const divider = document.querySelector(".divider");
+const card = document.querySelectorAll(".card");
+
 
 
 let Dark = true;
 
 DarkLightContainer.addEventListener("click",() => {
     if(Dark === true){
+        card.forEach((e) => {
+            e.classList.add("dark");
+        })
         circle.classList.add("circle-active")
+        divider.style.backgroundColor = 'white';
         cart.style.color = "white";
         headline.style.color = "black";
         DarkLightContainer.style.backgroundColor = "var(--Dark)";
@@ -135,7 +142,11 @@ DarkLightContainer.addEventListener("click",() => {
         Dark = false;   
     }else{
         Dark = true;
+        card.forEach((e) => {
+            e.classList.remove("dark");
+        })
         circle.classList.remove("circle-active");
+        divider.style.backgroundColor = 'black';
         cart.style.color = "black"
         headline.style.color = "black";
         DarkLightContainer.style.backgroundColor = "white";

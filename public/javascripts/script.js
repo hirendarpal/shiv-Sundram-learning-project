@@ -37,16 +37,16 @@ const profileInner = document.querySelector(".profile-inner");
 
 
 profile.addEventListener("click",() => {
-    overlay.classList.add("top")
+    overlay.classList.add("top");
     body.style.overflowY = 'hidden';
 });
 closebtn.addEventListener("click",() => {
-    overlay.classList.remove("top")
+    overlay.classList.remove("top");
     body.style.overflowY = 'auto';
 });
 overlay.addEventListener("click",(e) => {
     if(e.target === overlay){
-    overlay.classList.remove("top")
+    overlay.classList.remove("top");
     body.style.overflowY = 'auto';
     }
 })
@@ -136,8 +136,9 @@ const footerP = document.querySelectorAll(".footer p");
 const footerh4 = document.querySelectorAll(".footer h4");
 const footerA = document.querySelectorAll(".footer a");
 const circle = document.querySelector(".circle");
-const cart = document.querySelector("#cart");
+const cart = document.querySelector("#cart"); 
 const headline = document.querySelector(".headline");
+const divider = document.querySelector(".divider");
 
 
 let Dark = true;
@@ -145,6 +146,7 @@ let Dark = true;
 DarkLightContainer.addEventListener("click",() => {
     if(Dark === true){
         circle.classList.add("circle-active")
+        divider.style.backgroundColor = 'white';
         cart.style.color = "white";
         headline.style.color = "black";
         DarkLightContainer.style.backgroundColor = "var(--Dark)";
@@ -170,9 +172,12 @@ DarkLightContainer.addEventListener("click",() => {
         footerA[2].style.color = "white";
         footerA[3].style.color = "white";
         Dark = false;   
-    }else{
+    }
+    
+    else{
         Dark = true;
         circle.classList.remove("circle-active");
+        divider.style.backgroundColor = 'black';
         cart.style.color = "black"
         headline.style.color = "black";
         DarkLightContainer.style.backgroundColor = "white";

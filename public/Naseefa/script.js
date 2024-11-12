@@ -100,13 +100,15 @@ const footerA = document.querySelectorAll(".footer a");
 const circle = document.querySelector(".circle");
 const cart = document.querySelector("#cart");
 const headline = document.querySelector(".headline");
+const divider = document.querySelector(".divider");
 
 
 let Dark = true;
 
 DarkLightContainer.addEventListener("click",() => {
     if(Dark === true){
-        circle.classList.add("circle-active")
+        circle.classList.add("circle-active");
+        divider.style.backgroundColor = 'white';
         cart.style.color = "white";
         headline.style.color = "black";
         DarkLightContainer.style.backgroundColor = "var(--Dark)";
@@ -135,6 +137,7 @@ DarkLightContainer.addEventListener("click",() => {
     }else{
         Dark = true;
         circle.classList.remove("circle-active");
+        divider.style.backgroundColor = 'black';
         cart.style.color = "black"
         headline.style.color = "black";
         DarkLightContainer.style.backgroundColor = "white";

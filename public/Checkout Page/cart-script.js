@@ -92,7 +92,6 @@ const navbar = document.querySelector(".navbar");
 const serachInput = document.querySelector(".search-input input");
 const customIcon = document.querySelectorAll(".custom-icon");
 const SubBrandA = document.querySelectorAll(".sub-brands a");
-//const Tag = document.querySelector(".tag");
 const footer = document.querySelector(".footer");
 const footerP = document.querySelectorAll(".footer p");
 const footerh4 = document.querySelectorAll(".footer h4");
@@ -100,14 +99,18 @@ const footerA = document.querySelectorAll(".footer a");
 const circle = document.querySelector(".circle");
 const cart = document.querySelector("#cart");
 const headline = document.querySelector(".headline");
+const divider = document.querySelector(".divider");
+const CartWrapper = document.querySelector(".cart-container");
 
 
 let Dark = true;
 
 DarkLightContainer.addEventListener("click",() => {
     if(Dark === true){
-        console.log('dark')
-        circle.classList.add("circle-active")
+        CartWrapper.style.backgroundColor = "var(--Dark)";
+        CartWrapper.style.color = "white";
+        circle.classList.add("circle-active");
+        divider.style.backgroundColor = 'white';
         cart.style.color = "white";
         headline.style.color = "black";
         DarkLightContainer.style.backgroundColor = "var(--Dark)";
@@ -120,7 +123,6 @@ DarkLightContainer.addEventListener("click",() => {
         serachInput.style.color = "white";
         SubBrandA[0].style.color = "white";
         SubBrandA[1].style.color = "white";
-        //Tag.style.color = "white";
         footer.style.backgroundColor = "var(--Dark)";
         footerP[0].style.color = "white";
         footerP[1].style.color = "white";
@@ -134,9 +136,11 @@ DarkLightContainer.addEventListener("click",() => {
         footerA[3].style.color = "white";
         Dark = false;   
     }else{
-        console.log('light')
         Dark = true;
+        CartWrapper.style.backgroundColor = "white";
+        CartWrapper.style.color = "black";
         circle.classList.remove("circle-active");
+        divider.style.backgroundColor = 'black';
         cart.style.color = "black"
         headline.style.color = "black";
         DarkLightContainer.style.backgroundColor = "white";
@@ -149,7 +153,6 @@ DarkLightContainer.addEventListener("click",() => {
         serachInput.style.color = "black";
         SubBrandA[0].style.color = "black";
         SubBrandA[1].style.color = "black";
-        //Tag.style.color = "black";
         footer.style.backgroundColor = "#f7f7f5"
         footerP[0].style.color = "black";
         footerP[1].style.color = "black";
