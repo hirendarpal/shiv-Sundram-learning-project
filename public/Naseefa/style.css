@@ -247,7 +247,7 @@ html, body {
   align-items: center;
   justify-content: center;
   position: absolute;
-  top: -100%;
+  top: -110%;
   z-index: 9;
 }
 .top{
@@ -456,7 +456,8 @@ html, body {
   background-color: white;
   border-radius: 10px;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-  width: 300px;
+  width: 250px;
+  height: 450px;
   padding: 20px;
   margin: 20px;
   text-align: center;
@@ -479,7 +480,7 @@ html, body {
 }
 
 .card-img {
-  width: 250px;
+  width: 200px;
   height: 250px;
   border-radius: 20px;
 }

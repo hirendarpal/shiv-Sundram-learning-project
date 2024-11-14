@@ -101,66 +101,84 @@ const circle = document.querySelector(".circle");
 const cart = document.querySelector("#cart");
 const headline = document.querySelector(".headline");
 const divider = document.querySelector(".divider");
+const card = document.querySelectorAll(".card");
 
 
-let Dark = true;
+let darkmode = localStorage.getItem('darkmode');
 
-DarkLightContainer.addEventListener("click",() => {
-    if(Dark === true){
-        circle.classList.add("circle-active");
-        divider.style.backgroundColor = 'white';
-        cart.style.color = "white";
-        headline.style.color = "black";
-        DarkLightContainer.style.backgroundColor = "var(--Dark)";
-        body.style.backgroundColor = "var(--Dark)";
-        navbar.style.backgroundColor = "var(--Dark)";
-        navbar.style.color = "white";
-        body.style.color = "white";
-        serachInput.style.backgroundColor = "var(--Dark)";
-        serachInput.style.border = "1px solid white"
-        serachInput.style.color = "white";
-        SubBrandA[0].style.color = "white";
-        SubBrandA[1].style.color = "white";
-        Tag.style.color = "white";
-        footer.style.backgroundColor = "var(--Dark)";
-        footerP[0].style.color = "white";
-        footerP[1].style.color = "white";
-        footerP[2].style.color = "white";
-        footerh4[0].style.color = "white";
-        footerh4[1].style.color = "white";
-        footerh4[2].style.color = "white";
-        footerA[0].style.color = "white";
-        footerA[1].style.color = "white";
-        footerA[2].style.color = "white";
-        footerA[3].style.color = "white";
-        Dark = false;   
-    }else{
-        Dark = true;
-        circle.classList.remove("circle-active");
-        divider.style.backgroundColor = 'black';
-        cart.style.color = "black"
-        headline.style.color = "black";
-        DarkLightContainer.style.backgroundColor = "white";
-        body.style.backgroundColor = "white";
-        body.style.color = "black";
-        navbar.style.backgroundColor = "white";
-        navbar.style.color = "black"
-        serachInput.style.backgroundColor = "white";
-        serachInput.style.border = "1px solid black";
-        serachInput.style.color = "black";
-        SubBrandA[0].style.color = "black";
-        SubBrandA[1].style.color = "black";
-        Tag.style.color = "black";
-        footer.style.backgroundColor = "#f7f7f5"
-        footerP[0].style.color = "black";
-        footerP[1].style.color = "black";
-        footerP[2].style.color = "black";
-        footerh4[0].style.color = "black";
-        footerh4[1].style.color = "black";
-        footerh4[2].style.color = "black";
-        footerA[0].style.color = "black";
-        footerA[1].style.color = "black";
-        footerA[2].style.color = "black";
-        footerA[3].style.color = "black" 
-    }
-})
+const enableDarkMode = () => {
+    card.forEach((item) => {
+        item.style.backgroundColor = "var(--Dark)";
+        item.style.boxShadow = "0 0px 10px gray";
+    })
+    circle.classList.add("circle-active");
+    divider.style.backgroundColor = 'white';
+    cart.style.color = "white";
+    headline.style.color = "black";
+    DarkLightContainer.style.backgroundColor = "var(--Dark)";
+    body.style.backgroundColor = "var(--Dark)";
+    navbar.style.backgroundColor = "var(--Dark)";
+    navbar.style.color = "white";
+    body.style.color = "white";
+    serachInput.style.backgroundColor = "var(--Dark)";
+    serachInput.style.border = "1px solid white"
+    serachInput.style.color = "white";
+    SubBrandA[0].style.color = "white";
+    SubBrandA[1].style.color = "white";
+    Tag.style.color = "white";
+    footer.style.backgroundColor = "#1A1A1A";
+    footerP[0].style.color = "white";
+    footerP[1].style.color = "white";
+    footerP[2].style.color = "white";
+    footerh4[0].style.color = "white";
+    footerh4[1].style.color = "white";
+    footerh4[2].style.color = "white";
+    footerA[0].style.color = "white";
+    footerA[1].style.color = "white";
+    footerA[2].style.color = "white";
+    footerA[3].style.color = "white";
+    localStorage.setItem('darkmode','active')
+}
+
+const LightMode = () => {
+    card.forEach((item) => {
+        item.style.backgroundColor = "white";
+        item.style.boxShadow = "0 8px 20px rgba(0,0,0,0.2)";
+    })
+    circle.classList.remove("circle-active");
+    divider.style.backgroundColor = 'black';
+    cart.style.color = "black"
+    headline.style.color = "black";
+    DarkLightContainer.style.backgroundColor = "white";
+    body.style.backgroundColor = "white";
+    body.style.color = "black";
+    navbar.style.backgroundColor = "white";
+    navbar.style.color = "black"
+    serachInput.style.backgroundColor = "white";
+    serachInput.style.border = "1px solid black";
+    serachInput.style.color = "black";
+    SubBrandA[0].style.color = "black";
+    SubBrandA[1].style.color = "black";
+    Tag.style.color = "black";
+    footer.style.backgroundColor = "#f7f7f5"
+    footerP[0].style.color = "black";
+    footerP[1].style.color = "black";
+    footerP[2].style.color = "black";
+    footerh4[0].style.color = "black";
+    footerh4[1].style.color = "black";
+    footerh4[2].style.color = "black";
+    footerA[0].style.color = "black";
+    footerA[1].style.color = "black";
+    footerA[2].style.color = "black";
+    footerA[3].style.color = "black" 
+    localStorage.setItem('darkmode', null)
+}
+
+if(darkmode === 'active'){
+    enableDarkMode()
+}
+
+DarkLightContainer.addEventListener("click", () => {
+    darkmode = localStorage.getItem('darkmode')
+    darkmode !== "active" ? enableDarkMode() : LightMode()
+});

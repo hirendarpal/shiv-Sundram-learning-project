@@ -25,6 +25,13 @@ body{
 
 /* Container for Free Shipping Banner */
 
+.DarkMode{
+  background-color:  #121212;
+}
+.LightMode{
+  color: white;
+}
+
 .container {
   display: flex;
   align-items: center;
@@ -409,7 +416,7 @@ body{
   align-items: center;
   justify-content: center;
   position: absolute;
-  top: -100%;
+  top: -110%;
   z-index: 9;
 }
 .top{

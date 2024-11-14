@@ -222,12 +222,14 @@ html, body {
   cursor: pointer;
 }
 .sidebar ul li{
-  margin: 10px;
-  padding: 5px;
+  padding: 10px;
   list-style: none;
-  border-radius: 20px;
   cursor: pointer;
   font-size: 1.5rem;
+}
+.sidebar ul li a{
+  text-decoration: none;
+  color: black;
 }
 .sidebar-properties ul li:hover{
   background-color: var(--peach);
@@ -282,12 +284,12 @@ html, body {
 }
 
 .input-box span{
-  font-size: 1.2rem;
+  font-size: 1.3rem;
   font-family: var(--main-font);
 }
 .input-box img{
   position: absolute;
-  top: 56%;
+  top: 40%;
   right: -4%;
   opacity: 0.6;
   cursor: pointer;
@@ -321,7 +323,7 @@ html, body {
 }
 .input-box input{
   width: 111%;
-  font-size: 1.5rem;
+  font-size: 1rem;
   font-family: var(--main-font);
   padding: 10px;
   outline: none;
@@ -426,7 +428,7 @@ html, body {
             display: flex;
             flex-direction: column;
             background-color: #fff;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 8px gray;
             color: black;
             border-radius: 8px;
             overflow: hidden;
@@ -439,6 +441,7 @@ html, body {
             border-bottom: 1px solid #ddd;
         }
         .cart-header {
+          text-align: center;
             font-size: 24px;
             font-weight: bold;
         }
@@ -638,10 +641,10 @@ html, body {
           <h2>Menu </h2>
           <span class="close-sidebar"><i class="fa-solid fa-xmark"></i></span>
           <hr size="2">
-          <li>Krishada</li>
-          <li>Naseefa</li>
+          <li><a href="./Krishadha/index.html">Krishada</a></li>
+          <li><a href="./Naseefa/index.html">Naseefa</a></li>
           <li class="profile-inner">Profile</li>
-          <li>Cart</li>
+          <li><a href="./Checkout page/cart-index.html">Cart</a></li>
         </ul>
         <div class="icon-container">
               <i class="fa-brands fa-facebook"></i>
