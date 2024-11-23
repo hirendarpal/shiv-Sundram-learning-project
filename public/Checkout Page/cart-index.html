@@ -418,13 +418,23 @@ html, body {
 }
 
 .cart-wrapper{
+    height: 90vh;
+    width: 100%; 
     display: flex;
     justify-content: center;
-    padding: 20px;
-    width: 100%;
+    align-items: center;
 }
-
-        .cart-container {
+.greenborder{
+  border: 5px solid green;
+}
+.cartmain{
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    border: 1px solid black;
+    width: 80%;
+}
+        /* .cart-container {
             display: flex;
             flex-direction: column;
             background-color: #fff;
@@ -498,9 +508,9 @@ html, body {
             display: flex;
             justify-content: space-between;
             margin-bottom: 10px;
-        }
-        .cart-summary button {
-            align-self: flex-end; /* Moves the button to the right end */
+        } */
+        /*.cart-summary button {
+            align-self: flex-end; /* Moves the button to the right end 
             background-color: #000;
             color: #fff;
             border: none;
@@ -511,20 +521,103 @@ html, body {
         .cart-summary button:hover {
             background-color: #333;
         }
-        
-        @media (max-width: 600px) {
-            .cart-item {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            .cart-item-details {
-                margin-left: 0;
-                margin-top: 10px;
-            }
-            .cart-item-quantity {
-                margin-top: 10px;
-            }
-        }
+         */
+.product{
+  height: 85vh;
+  width: 40%;
+  border: 1px solid black;
+}
+.product img{
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.imagesbox{
+  height: 85vh;
+  width: 8%;
+}
+.box{
+  height: 11vh;
+  width: 5vw;
+  border: 1px solid black;
+  margin-top: 7px;
+  margin-left: 16px;
+}
+.box img{
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+.product-Details{
+  height: 85vh;
+  width: 50%;
+  border: 1px solid black;
+  display: flex;
+  padding-left: 15px;
+  align-items: start;
+  justify-content: space-around;
+  flex-direction: column;
+}
+.quientity{
+  width: 8vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  /* border: 1px solid black; */
+}
+#increment,#decrement{
+  height: 40px;
+  font-size: 2rem;
+  padding: 5px;
+  border: 1px solid black;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#Buy{
+  background-color: #d4af37;
+  padding: 10px;
+  font-size: 1.5rem;
+  border: 2px solid transparent;
+  border-radius: 5px;
+  transition: all 0.3s ease-in-out;
+  color: #fff;
+  cursor: pointer;
+}
+#Buy:hover{
+  background-color: #fac000;
+  border: 2px solid #fff;
+  box-shadow: 0px 0px 15px #fac000;
+}
+.product-Details h4{
+  padding: 5px;
+  font-size: 1.5rem;
+}
+.product-Details label{
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+.product-Details select{
+  padding: 5px;
+  font-size: 1rem;
+}
+
+@media (max-width: 600px) {
+  .cart-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .cart-item-details {
+    margin-left: 0;
+    margin-top: 10px;
+  }
+  .cart-item-quantity {
+    margin-top: 10px;
+  }
+}
 
         /* Footer Section */
 .footer {
@@ -684,7 +777,49 @@ html, body {
      </div>
   
   <div class="cart-wrapper">
-    <div class="cart-container">
+    <div class="cartmain">
+      <div class="imagesbox">
+        <div class="box"><img src="https://images.pexels.com/photos/9999451/pexels-photo-9999451.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load" alt=""></div>
+        <div class="box"><img src="https://images.pexels.com/photos/19968794/pexels-photo-19968794/free-photo-of-back-view-of-couple-on-desert.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load" alt=""></div>
+        <div class="box"><img src="https://images.pexels.com/photos/28445236/pexels-photo-28445236/free-photo-of-seller-with-inflatable-toys-on-ho-chi-minh-beach.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load" alt=""></div>
+        <div class="box"><img src="https://images.pexels.com/photos/29099997/pexels-photo-29099997/free-photo-of-historic-architecture-in-a-sunlit-urban-setting.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load" alt=""></div>
+        <div class="box"><img src="https://images.pexels.com/photos/9821176/pexels-photo-9821176.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load" alt=""></div>
+        <div class="box"><img src="https://images.pexels.com/photos/20240440/pexels-photo-20240440/free-photo-of-fashionable-woman-posing-in-a-desert.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load" alt=""></div>
+        <div class="box"><img src="https://images.pexels.com/photos/29455324/pexels-photo-29455324/free-photo-of-elegant-women-in-traditional-dresses-by-water.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load" alt=""></div>
+      </div>
+      <div class="product">
+        <img src="https://images.pexels.com/photos/9999451/pexels-photo-9999451.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load" alt="">
+      </div>
+      <div class="product-Details">
+        <h1>Product Name</h1>
+        <h2>$999.00</h2>
+        <div>
+        <label for="">Size:</label>
+        <select>
+          <option value="Select">Select:</option>
+          <option value="XS">XS</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+          <option value="2XL">2XL</option>
+        </select>
+        </div>
+        <div class="quientity">
+          <button id="increment">+</button>
+          <h4 id="quentityvalue">1</h4>
+          <button id="decrement">-</button>
+        </div>
+        <button id="Buy">Buy Now</button>
+        <div class="product-about">
+          <h2>Product Details</h2>
+          <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Officiis dicta explicabo voluptatibus, cupiditate et labore consequuntur vel molestias reprehenderit adipisci voluptatum sed aperiam est veniam. Sint tempore distinctio porro doloremque.
+          Facere inventore excepturi explicabo accusamus et voluptates voluptate laboriosam quaerat tempore? Facere magni reprehenderit nobis cum voluptate, iure, odio quibusdam quae eius praesentium, corrupti minus. Perspiciatis reprehenderit ipsam sit vitae.
+          Nihil doloremque adipisci nostrum explicabo, labore enim sint repellendus veniam modi, vero quis ipsum aliquam eligendi totam deleniti pariatur tempora cum nulla nobis. Alias unde mollitia quaerat neque nostrum in.</p>
+        </div>
+      </div>
+    </div>
+    <!-- <div class="cart-container">
         <div class="cart-header">Shopping Cart</div>
         <div class="cart-item">
             <img src="/Checkout Page/Images/Lehanga.jpg" alt="Lehanga">
@@ -727,7 +862,7 @@ html, body {
             </div>
             <button>CHECKOUT</button>
         </div>
-    </div>
+    </div> -->
   </div>
 
     <!-- Footer Section -->

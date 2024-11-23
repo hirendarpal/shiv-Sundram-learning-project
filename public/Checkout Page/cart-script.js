@@ -1,26 +1,26 @@
   // Function to generate random prices
-  function generateRandomPrice(min, max) {
-    return Math.floor(Math.random() * (max - min + 1)) + min;
-}
+// function generateRandomPrice(min, max) {
+//     return Math.floor(Math.random() * (max - min + 1)) + min;
+// }
 
-// Function to calculate discount price
-function calculateDiscount(price, discount) {
-    return price - (price * (discount / 100));
-}
+// // Function to calculate discount price
+// function calculateDiscount(price, discount) {
+//     return price - (price * (discount / 100));
+// }
 
-// Generate prices for each card and update the HTML
-for (let i = 1; i <= 4; i++) {
-    let originalPrice = generateRandomPrice(1000, 5000); // Random price between 1000 and 5000
-    let discountedPrice = calculateDiscount(originalPrice, 30); // 30% off
+// // Generate prices for each card and update the HTML
+// for (let i = 1; i <= 4; i++) {
+//     let originalPrice = generateRandomPrice(1000, 5000); // Random price between 1000 and 5000
+//     let discountedPrice = calculateDiscount(originalPrice, 30); // 30% off
 
-    //document.getElementById(`originalPrice${i}`).textContent = `₹${originalPrice}`;
-    //document.getElementById(`discountedPrice${i}`).textContent = `₹${discountedPrice.toFixed(2)}`;
-}
+//     //document.getElementById(`originalPrice${i}`).textContent = `₹${originalPrice}`;
+//     //document.getElementById(`discountedPrice${i}`).textContent = `₹${discountedPrice.toFixed(2)}`;
+// }
 
-function toggleMenu() {
-  const mobileMenu = document.querySelector('.mobile-menu');
-  mobileMenu.style.display = mobileMenu.style.display === 'block' ? 'none' : 'block';
-}
+// function toggleMenu() {
+//   const mobileMenu = document.querySelector('.mobile-menu');
+//   mobileMenu.style.display = mobileMenu.style.display === 'block' ? 'none' : 'block';
+// }
 
 const overlay = document.querySelector(".over-lay");
 const closebtn = document.querySelector(".close-btn");
@@ -100,7 +100,7 @@ const circle = document.querySelector(".circle");
 const cart = document.querySelector("#cart");
 const headline = document.querySelector(".headline");
 const divider = document.querySelector(".divider");
-const CartWrapper = document.querySelector(".cart-container");
+const CartWrapper = document.querySelector(".cart-wrapper");
 
 
 let darkmode = localStorage.getItem('darkmode');
@@ -177,3 +177,33 @@ DarkLightContainer.addEventListener("click", () => {
     darkmode = localStorage.getItem('darkmode')
     darkmode !== "active" ? enableDarkMode() : LightMode()
 });
+
+// Product Page
+
+const Boxs = document.querySelectorAll(".box");
+const Product = document.querySelector(".product img");
+const Increment = document.querySelector("#increment");
+const Decrement = document.querySelector("#decrement");
+const quentitynumber = document.querySelector("#quentityvalue");
+
+
+
+Boxs.forEach((e) => {
+    e.addEventListener("mouseover", (eve) => {
+        Product.src = eve.target.src;
+    });
+});
+
+let quentityvalue = 1;
+
+Increment.addEventListener("click",() => {
+    quentityvalue++
+    quentitynumber.innerText = quentityvalue;
+})
+Decrement.addEventListener("click",() => {
+    if(quentityvalue > 1){
+        quentityvalue--
+        quentitynumber.innerText = quentityvalue;
+    }
+    
+})
