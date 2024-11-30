@@ -7,7 +7,8 @@
     <link rel="stylesheet" href="/Fonts/FuturaPTLight.otf">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" 
     integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" 
-    crossorigin="anonymous" referrerpolicy="no-referrer" />    
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
 <style>
         
 *{
@@ -418,7 +419,7 @@ html, body {
 }
 
 .cart-wrapper{
-    height: 90vh;
+    height: auto;
     width: 100%; 
     display: flex;
     justify-content: center;
@@ -533,16 +534,37 @@ html, body {
   object-fit: cover;
   object-position: center;
 }
+
 .imagesbox{
   height: 85vh;
   width: 8%;
+  border: 1px solid black;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+}
+.outerbox{
+  height: 11.5vh;
+  width: 4.5vw;
+  border: 3px solid transparent;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#extra{
+  display: none;
+}
+.green{
+  border: 3px solid green;
 }
 .box{
-  height: 11vh;
-  width: 5vw;
-  border: 1px solid black;
-  margin-top: 7px;
-  margin-left: 16px;
+  height: 90%;
+  width: 90%;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
 }
 .box img{
   height: 100%;
@@ -601,24 +623,36 @@ html, body {
   font-weight: 500;
 }
 .product-Details select{
-  padding: 5px;
+  padding: 3px;
   font-size: 1rem;
 }
 
 @media (max-width: 600px) {
-  .cart-item {
+  .cartmain {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
   }
-  .cart-item-details {
-    margin-left: 0;
-    margin-top: 10px;
+  .imagesbox {
+    display: flex;
+    width: 100%;
+    height: 10%;
   }
-  .cart-item-quantity {
-    margin-top: 10px;
+  .imagesbox .box{
+    height: 100%;
+    width: 14.5%;
+    margin: 0px;
+  }
+  .product {
+    height: 40%;
+    width: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  .product-Details{
+    height: 50%;
+    width: 100%;
   }
 }
-
         /* Footer Section */
 .footer {
   background-color: #f7f7f5;
@@ -670,6 +704,7 @@ html, body {
   .footer-column {
     width: 100%;
     text-align: center;
+    padding-left: 5%;
   }
 }
 
@@ -684,9 +719,7 @@ html, body {
   padding-top: 20px;
 }
 </style>
-
 </head>
-
 <body>
 
 <!-- Navigation Bar -->
@@ -779,14 +812,30 @@ html, body {
   <div class="cart-wrapper">
     <div class="cartmain">
       <div class="imagesbox">
-        <div class="box"><img src="https://images.pexels.com/photos/9999451/pexels-photo-9999451.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load" alt=""></div>
-        <div class="box"><img src="https://images.pexels.com/photos/19968794/pexels-photo-19968794/free-photo-of-back-view-of-couple-on-desert.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load" alt=""></div>
-        <div class="box"><img src="https://images.pexels.com/photos/28445236/pexels-photo-28445236/free-photo-of-seller-with-inflatable-toys-on-ho-chi-minh-beach.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load" alt=""></div>
-        <div class="box"><img src="https://images.pexels.com/photos/29099997/pexels-photo-29099997/free-photo-of-historic-architecture-in-a-sunlit-urban-setting.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load" alt=""></div>
-        <div class="box"><img src="https://images.pexels.com/photos/9821176/pexels-photo-9821176.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load" alt=""></div>
-        <div class="box"><img src="https://images.pexels.com/photos/20240440/pexels-photo-20240440/free-photo-of-fashionable-woman-posing-in-a-desert.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load" alt=""></div>
-        <div class="box"><img src="https://images.pexels.com/photos/29455324/pexels-photo-29455324/free-photo-of-elegant-women-in-traditional-dresses-by-water.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load" alt=""></div>
+        <div class="outerbox">
+          <div class="box"><img src="https://images.pexels.com/photos/9999451/pexels-photo-9999451.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load" alt=""></div>
+        </div>
+        <div class="outerbox">
+          <div class="box"><img src="https://images.pexels.com/photos/19968794/pexels-photo-19968794/free-photo-of-back-view-of-couple-on-desert.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load" alt=""></div>
+        </div>
+        <div class="outerbox">
+          <div class="box"><img src="https://images.pexels.com/photos/28445236/pexels-photo-28445236/free-photo-of-seller-with-inflatable-toys-on-ho-chi-minh-beach.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load" alt=""></div>
+       </div>
+        <div class="outerbox">
+          <div class="box"><img src="https://images.pexels.com/photos/29099997/pexels-photo-29099997/free-photo-of-historic-architecture-in-a-sunlit-urban-setting.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load" alt=""></div>
+       </div>
+        <div class="outerbox">
+          <div class="box"><img src="https://images.pexels.com/photos/9821176/pexels-photo-9821176.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load" alt=""></div>
+       </div>
+        <div class="outerbox">
+          <div class="box"><img src="https://images.pexels.com/photos/20240440/pexels-photo-20240440/free-photo-of-fashionable-woman-posing-in-a-desert.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load" alt=""></div>
+        </div>
+        <div class="outerbox">
+          <div class="box"><img src="https://images.pexels.com/photos/29455324/pexels-photo-29455324/free-photo-of-elegant-women-in-traditional-dresses-by-water.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load" alt=""></div>
+        </div>
+        <div class="outerbox" id="extra"></div>
       </div>
+
       <div class="product">
         <img src="https://images.pexels.com/photos/9999451/pexels-photo-9999451.jpeg?auto=compress&cs=tinysrgb&w=600&lazy=load" alt="">
       </div>
@@ -812,57 +861,16 @@ html, body {
         </div>
         <button id="Buy">Buy Now</button>
         <div class="product-about">
-          <h2>Product Details</h2>
-          <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Officiis dicta explicabo voluptatibus, cupiditate et labore consequuntur vel molestias reprehenderit adipisci voluptatum sed aperiam est veniam. Sint tempore distinctio porro doloremque.
+          <details>
+          <summary>Product Details</summary>
+          Lorem ipsum dolor, sit amet consectetur adipisicing elit. Officiis dicta explicabo voluptatibus, cupiditate et labore consequuntur vel molestias reprehenderit adipisci voluptatum sed aperiam est veniam. Sint tempore distinctio porro doloremque.
           Facere inventore excepturi explicabo accusamus et voluptates voluptate laboriosam quaerat tempore? Facere magni reprehenderit nobis cum voluptate, iure, odio quibusdam quae eius praesentium, corrupti minus. Perspiciatis reprehenderit ipsam sit vitae.
-          Nihil doloremque adipisci nostrum explicabo, labore enim sint repellendus veniam modi, vero quis ipsum aliquam eligendi totam deleniti pariatur tempora cum nulla nobis. Alias unde mollitia quaerat neque nostrum in.</p>
+          Nihil doloremque adipisci nostrum explicabo, labore enim sint repellendus veniam modi, vero quis ipsum aliquam eligendi totam deleniti
+          pariatur tempora cum nulla nobis. Alias unde mollitia quaerat neque nostrum in.
+          </details>
         </div>
       </div>
     </div>
-    <!-- <div class="cart-container">
-        <div class="cart-header">Shopping Cart</div>
-        <div class="cart-item">
-            <img src="/Checkout Page/Images/Lehanga.jpg" alt="Lehanga">
-            <div class="cart-item-details">
-                <h4>Lehanga</h4>
-                <p>Bollywood Lehanga</p>
-            </div>
-            <div class="cart-item-quantity">
-                <button>-</button>
-                <input type="text" value="1">
-                <button>+</button>
-            </div>
-            <div class="cart-item-price">Rs.1000.00</div>
-        </div>
-        <div class="cart-item">
-            <img src="Kurti.jpg" alt="Kurti">
-            <div class="cart-item-details">
-                <h4>Jeans</h4>
-                <p>Denim Jeans</p>
-            </div>
-            <div class="cart-item-quantity">
-                <button>-</button>
-                <input type="text" value="1">
-                <button>+</button>
-            </div>
-            <div class="cart-item-price">Rs.1500.00</div>
-        </div>
-        <div class="cart-summary">
-            <div>
-                <span>Subtotal</span>
-                <span>Rs.2500.00</span>
-            </div>
-            <div>
-                <span>Shipping</span>
-                <span>Rs.100.00</span>
-            </div>
-            <div>
-                <span>Total</span>
-                <span>Rs.2600.00</span>
-            </div>
-            <button>CHECKOUT</button>
-        </div>
-    </div> -->
   </div>
 
     <!-- Footer Section -->

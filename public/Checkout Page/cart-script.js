@@ -181,29 +181,39 @@ DarkLightContainer.addEventListener("click", () => {
 // Product Page
 
 const Boxs = document.querySelectorAll(".box");
+const OuterBoxs = document.querySelectorAll(".outerbox");
 const Product = document.querySelector(".product img");
 const Increment = document.querySelector("#increment");
 const Decrement = document.querySelector("#decrement");
 const quentitynumber = document.querySelector("#quentityvalue");
+const Imagesbox = document.querySelector(".imagesbox");
 
 
-
-Boxs.forEach((e) => {
-    e.addEventListener("mouseover", (eve) => {
-        Product.src = eve.target.src;
+Boxs.forEach((ef, index1) => {
+    ef.addEventListener("mouseover", (eve) => {
+        [...Imagesbox.children].forEach((es,index2) => {
+            if(index1 <= index2){
+                OuterBoxs[index1].classList.add("green");
+                Product.src = eve.target.src;
+            }
+            es.classList.remove("green");
+        })
     });
 });
 
-let quentityvalue = 1;
+let quentityvalue = [1];
 
-Increment.addEventListener("click",() => {
+function Incrementfun() {
     quentityvalue++
     quentitynumber.innerText = quentityvalue;
-})
-Decrement.addEventListener("click",() => {
+}
+
+function Decrementfun() {
     if(quentityvalue > 1){
         quentityvalue--
         quentitynumber.innerText = quentityvalue;
     }
-    
-})
+}
+
+Increment.addEventListener("click",Incrementfun)
+Decrement.addEventListener("click",Decrementfun)
