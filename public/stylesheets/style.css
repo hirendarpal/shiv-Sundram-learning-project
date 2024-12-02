@@ -33,15 +33,28 @@ body{
 }
 
 .container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   height: 30%;
   width: 100%;
   background-color: var(--peach);
-  text-align: center;
+  overflow: hidden;
+  position: relative;
 }
-
+.main{
+  height: 100%;
+  width: 1000%;
+  color: black;
+  left: 0;
+  display: flex;
+  position: absolute;
+  transition: all 1.5s ease;
+}
+.child{
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 .navbar-container{
   height: 12vh;
   width: 100%;

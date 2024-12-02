@@ -1,26 +1,48 @@
-  // Function to generate random prices
-  function generateRandomPrice(min, max) {
-    return Math.floor(Math.random() * (max - min + 1)) + min;
+//   // Function to generate random prices
+//   function generateRandomPrice(min, max) {
+//     return Math.floor(Math.random() * (max - min + 1)) + min;
+// }
+
+// // Function to calculate discount price
+// function calculateDiscount(price, discount) {
+//     return price - (price * (discount / 100));
+// }
+
+// // Generate prices for each card and update the HTML
+// for (let i = 1; i <= 4; i++) {
+//     let originalPrice = generateRandomPrice(1000, 5000); // Random price between 1000 and 5000
+//     let discountedPrice = calculateDiscount(originalPrice, 30); // 30% off
+
+//     document.getElementById(`originalPrice${i}`).textContent = `₹${originalPrice}`;
+//     document.getElementById(`discountedPrice${i}`).textContent = `₹${discountedPrice.toFixed(2)}`;
+// }
+
+// function toggleMenu() {
+//   const mobileMenu = document.querySelector('.mobile-menu');
+//   mobileMenu.style.display = mobileMenu.style.display === 'block' ? 'none' : 'block';
+// }
+
+const child = document.querySelectorAll(".child");
+const main = document.querySelector(".main")
+
+let slidernav = 0;
+let childlength = child.length;
+
+const nextfun = () => {
+    main.style.left = `-${slidernav * 100}%`;
+    slidernav++
 }
 
-// Function to calculate discount price
-function calculateDiscount(price, discount) {
-    return price - (price * (discount / 100));
+const startfun = () => {
+    main.style.left = `${0}%`;
+    slidernav = 0;
 }
 
-// Generate prices for each card and update the HTML
-for (let i = 1; i <= 4; i++) {
-    let originalPrice = generateRandomPrice(1000, 5000); // Random price between 1000 and 5000
-    let discountedPrice = calculateDiscount(originalPrice, 30); // 30% off
-
-    document.getElementById(`originalPrice${i}`).textContent = `₹${originalPrice}`;
-    document.getElementById(`discountedPrice${i}`).textContent = `₹${discountedPrice.toFixed(2)}`;
+const movefun = () => {
+    slidernav < childlength ? nextfun() : startfun()
 }
 
-function toggleMenu() {
-  const mobileMenu = document.querySelector('.mobile-menu');
-  mobileMenu.style.display = mobileMenu.style.display === 'block' ? 'none' : 'block';
-}
+setInterval(movefun,5000);
 
 const overlay = document.querySelector(".over-lay");
 const closebtn = document.querySelector(".close-btn");
@@ -104,12 +126,10 @@ const headline = document.querySelector(".headline");
 const divider = document.querySelector(".divider");
 const card = document.querySelectorAll(".card");
 
-//console.log(card)
-
 
 let darkmode = localStorage.getItem('darkmode');
 
-const enableDarkMode = () => {
+const DarkMode = () => {
     card.forEach((item) => {
         item.style.backgroundColor = "var(--Dark)";
         item.style.boxShadow = "0 0px 10px gray";
@@ -117,7 +137,6 @@ const enableDarkMode = () => {
     circle.classList.add("circle-active");
     divider.style.backgroundColor = 'white';
     cart.style.color = "white";
-    headline.style.color = "black";
     DarkLightContainer.style.backgroundColor = "var(--Dark)";
     body.style.backgroundColor = "var(--Dark)";
     navbar.style.backgroundColor = "var(--Dark)";
@@ -151,7 +170,6 @@ const LightMode = () => {
     circle.classList.remove("circle-active");
     divider.style.backgroundColor = 'black';
     cart.style.color = "black"
-    headline.style.color = "black";
     DarkLightContainer.style.backgroundColor = "white";
     body.style.backgroundColor = "white";
     body.style.color = "black";
@@ -178,10 +196,10 @@ const LightMode = () => {
 }
 
 if(darkmode === 'active'){
-    enableDarkMode()
+    DarkMode()
 }
 
 DarkLightContainer.addEventListener("click", () => {
     darkmode = localStorage.getItem('darkmode')
-    darkmode !== "active" ? enableDarkMode() : LightMode()
+    darkmode !== "active" ? DarkMode() : LightMode()
 });

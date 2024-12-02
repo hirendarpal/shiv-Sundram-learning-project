@@ -22,6 +22,28 @@
 //   mobileMenu.style.display = mobileMenu.style.display === 'block' ? 'none' : 'block';
 // }
 
+const child = document.querySelectorAll(".child");
+const main = document.querySelector(".main")
+
+let slidernav = 0;
+let childlength = child.length;
+
+const nextfun = () => {
+    main.style.left = `-${slidernav * 100}%`;
+    slidernav++
+}
+
+const startfun = () => {
+    main.style.left = `${0}%`;
+    slidernav = 0;
+}
+
+const movefun = () => {
+    slidernav < childlength ? nextfun() : startfun()
+}
+
+setInterval(movefun,5000);
+
 const overlay = document.querySelector(".over-lay");
 const closebtn = document.querySelector(".close-btn");
 const profile = document.querySelector("#profile");
@@ -143,11 +165,10 @@ const divider = document.querySelector(".divider");
 
 let darkmode = localStorage.getItem('darkmode');
 
-const enableDarkMode = () => {
+const DarkMode = () => {
     circle.classList.add("circle-active");
     divider.style.backgroundColor = 'white';
     cart.style.color = "white";
-    headline.style.color = "black";
     DarkLightContainer.style.backgroundColor = "var(--Dark)";
     body.style.backgroundColor = "var(--Dark)";
     navbar.style.backgroundColor = "var(--Dark)";
@@ -177,7 +198,6 @@ const LightMode = () => {
     circle.classList.remove("circle-active");
     divider.style.backgroundColor = 'black';
     cart.style.color = "black"
-    headline.style.color = "black";
     DarkLightContainer.style.backgroundColor = "white";
     body.style.backgroundColor = "white";
     body.style.color = "black";
@@ -204,10 +224,10 @@ const LightMode = () => {
 }
 
 if(darkmode === 'active'){
-    enableDarkMode()
+    DarkMode()
 }
 
 DarkLightContainer.addEventListener("click", () => {
     darkmode = localStorage.getItem('darkmode')
-    darkmode !== "active" ? enableDarkMode() : LightMode()
+    darkmode !== "active" ? DarkMode() : LightMode()
 });
